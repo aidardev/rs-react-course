@@ -76,3 +76,10 @@ input {
 .skip-link:focus-visible {
   transform: none;
 }
+
+.page {
+  max-inline-size: 77.5rem;
+  margin-inline: auto;
+  padding-block: 1.75rem 4.5rem;
+  padding-inline: clamp(1rem, 5vw, 4rem);
+}

@@ -1,4 +1,5 @@
 import { Header } from '../components/header/header';
+import { SearchForm } from '../components/search-form/search-form';
 
 import styles from './app.module.css';
 
@@ -12,9 +13,13 @@ import styles from './app.module.css';
  */
 export function App() {
   return (
-    <div className={styles.page}>
+    <>
       <Header />
-      <main className={styles.layout} id="main" tabIndex={-1}></main>
-    </div>
+      <main className={styles.layout} id="main" tabIndex={-1}>
+        <div className={styles.layoutMain}>
+          <SearchForm />
+        </div>
+      </main>
+    </>
   );
 }
