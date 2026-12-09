@@ -1,3 +1,4 @@
+import { CurrentWeather } from '../components/current-weather/current-weather';
 import { Header } from '../components/header/header';
 import { SearchForm } from '../components/search-form/search-form';
 
@@ -18,6 +19,7 @@ export function App() {
       <main className={styles.layout} id="main" tabIndex={-1}>
         <div className={styles.layoutMain}>
           <SearchForm />
+          <CurrentWeather />
         </div>
       </main>
     </>
