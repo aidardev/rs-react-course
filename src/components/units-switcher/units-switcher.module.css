@@ -43,3 +43,15 @@
   outline: var(--line-thick) solid var(--color-focus);
   outline-offset: 0.125rem;
 }
+
+@media (forced-colors: active) {
+  .input:checked + .label {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .input:focus-visible + .label {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

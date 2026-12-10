@@ -75,3 +75,20 @@
     animation: none;
   }
 }
+
+@container saved-locations (max-width: 23rem) {
+  .temp {
+    grid-row: 1;
+    align-self: start;
+    font-size: 2rem;
+  }
+
+  .tempLoading,
+  .tempEmpty {
+    font-size: 0.9375rem;
+  }
+
+  .meta {
+    grid-column: 1 / -1;
+  }
+}

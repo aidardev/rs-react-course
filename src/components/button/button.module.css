@@ -65,3 +65,15 @@
   color: var(--color-ink);
   text-decoration-color: currentcolor;
 }
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media print {
+  .button {
+    display: none;
+  }
+}

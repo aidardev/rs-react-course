@@ -29,3 +29,13 @@
   color: var(--color-muted);
   opacity: 1;
 }
+
+@container current-weather (max-width: 26rem) {
+  .form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .searchButton {
+    grid-column: 1 / -1;
+  }
+}

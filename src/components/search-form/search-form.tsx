@@ -24,7 +24,7 @@ export function SearchForm() {
 
       <UnitsSwitcher />
 
-      <Button variant="primary" type="submit">
+      <Button variant="primary" type="submit" className={styles.searchButton}>
         Search
       </Button>
     </form>

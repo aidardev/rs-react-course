@@ -11,3 +11,9 @@
   overflow-wrap: anywhere;
   container-name: current-weather;
 }
+
+@media (max-width: 53.75rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
