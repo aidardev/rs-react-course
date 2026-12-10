@@ -1,5 +1,6 @@
 import { CurrentWeather } from '../components/current-weather/current-weather';
 import { Header } from '../components/header/header';
+import { SavedLocations } from '../components/saved-locations/saved-locations';
 import { SearchForm } from '../components/search-form/search-form';
 
 import styles from './app.module.css';
@@ -21,6 +22,7 @@ export function App() {
           <SearchForm />
           <CurrentWeather />
         </div>
+        <SavedLocations />
       </main>
     </>
   );
