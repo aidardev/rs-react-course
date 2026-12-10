@@ -23,3 +23,11 @@
 - **Decision & justification:** The student kept `Light snow` and `14:02` as fixed text to keep this step focused on the static layout. Weather descriptions and timestamps will come from API data and be formatted when that data is connected.
 - **Concepts explained:** Demo data can show different UI states before requests are implemented.
 - **TODO:** Connect live weather data and replace the fixed descriptions and timestamps.
+
+## 2026-12-10 — Control the search input in the form
+
+- **Did:** Added local state for the city and selected units in `SearchForm`. The form passes the trimmed city and selected unit to `App` through `onSubmit`.
+- **Options considered:** Keep draft form values in `SearchForm` or lift them to `App`. Considered whether the parent needs the city while the user is typing or only when the form is submitted.
+- **Decision & justification:** The student kept the draft input in the form and sends the submitted values to the parent so the parent can own the search logic.
+- **Concepts explained:** Controlled text and radio inputs, native submission through the submit button or Enter, and narrowing a DOM string to `Units` before calling a typed callback.
+- **TODO:** Connect the search request in `App` and replace the temporary console log.

@@ -18,3 +18,8 @@ export interface SavedLocation {
   status: Status;
   error?: string;
 }
+
+export interface SearchParams {
+  city: string;
+  unit: Units;
+}
