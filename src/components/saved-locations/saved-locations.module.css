@@ -1,0 +1,27 @@
+.saved {
+  min-inline-size: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  container-name: saved-locations;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block-end: 1rem;
+  border-block-end: var(--line-thick) solid var(--color-ink);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.count {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}

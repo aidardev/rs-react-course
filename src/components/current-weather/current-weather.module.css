@@ -1,0 +1,69 @@
+.weather {
+  padding-block-start: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.place {
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.country {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.temp {
+  margin-block-start: 0.5rem;
+  margin-inline-start: -0.04em;
+  font-size: clamp(4rem, min(38cqi, max(7.5rem, 22vw)), 16.5rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.unit {
+  position: relative;
+  inset-block-start: 0.12em;
+  margin-inline-start: 0.04em;
+  color: var(--color-muted);
+  font-size: 0.34em;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+.condition {
+  margin-block-start: 1.25rem;
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-block-start: 2.25rem;
+}
+
+.updated {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 53.75rem) {
+  .weather {
+    padding-block-start: 3rem;
+  }
+}
+
+@container current-weather (max-width: 23rem) {
+  .weather {
+    padding-block-start: 2rem;
+  }
+
+  .footer {
+    margin-block-start: 1.5rem;
+  }
+}

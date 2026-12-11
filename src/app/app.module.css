@@ -1,0 +1,19 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.layoutMain {
+  min-inline-size: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  container-name: current-weather;
+}
+
+@media (max-width: 53.75rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
