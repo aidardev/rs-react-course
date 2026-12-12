@@ -1,7 +1,10 @@
+import { useState } from 'react';
+
 import { CurrentWeather } from '../components/current-weather/current-weather';
 import { Header } from '../components/header/header';
 import { SavedLocations } from '../components/saved-locations/saved-locations';
 import { SearchForm } from '../components/search-form/search-form';
+import { useCurrentWeather } from '../hooks/use-current-weather';
 import type { SearchParams } from '../types/weather';
 
 import styles from './app.module.css';
@@ -15,18 +18,22 @@ import styles from './app.module.css';
  * you go, and record each decision in CHANGELOG.md.
  */
 
-function onSearchSubmit({ city, unit }: SearchParams) {
-  console.log(city, unit);
-}
-
 export function App() {
+  const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
+
+  const { data } = useCurrentWeather(searchParams);
+
+  function handleSearchSubmit(params: SearchParams) {
+    setSearchParams(params);
+  }
+
   return (
     <>
       <Header />
       <main className={styles.layout} id="main" tabIndex={-1}>
         <div className={styles.layoutMain}>
-          <SearchForm onSubmit={onSearchSubmit} />
-          <CurrentWeather />
+          <SearchForm onSubmit={handleSearchSubmit} />
+          {data && <CurrentWeather data={data} />}
         </div>
         <SavedLocations />
       </main>

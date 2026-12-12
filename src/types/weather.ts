@@ -2,10 +2,27 @@ export type Units = 'metric' | 'imperial';
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
+export interface Location {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+  country?: string;
+}
+
 export interface Weather {
   temp: number;
+  feelsLike: number;
+  windSpeed: number;
+  humidity: number;
   code: number;
   fetchedAt: number;
+}
+
+export interface CurrentWeatherData {
+  location: Location;
+  weather: Weather;
+  units: Units;
 }
 
 export interface SavedLocation {
@@ -21,5 +38,5 @@ export interface SavedLocation {
 
 export interface SearchParams {
   city: string;
-  unit: Units;
+  units: Units;
 }

@@ -5,11 +5,11 @@ import type { Units } from '../../types/weather';
 import styles from './units-switcher.module.css';
 
 interface UnitsSwitcherProps {
-  unit: Units;
-  onChange: (unit: Units) => void;
+  units: Units;
+  onChange: (units: Units) => void;
 }
 
-export function UnitsSwitcher({ unit, onChange }: UnitsSwitcherProps) {
+export function UnitsSwitcher({ units, onChange }: UnitsSwitcherProps) {
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const value = event.currentTarget.value;
     if (value !== 'metric' && value !== 'imperial') return;
@@ -28,7 +28,7 @@ export function UnitsSwitcher({ unit, onChange }: UnitsSwitcherProps) {
           name="units"
           value="metric"
           aria-label="Celsius"
-          checked={unit === 'metric'}
+          checked={units === 'metric'}
           onChange={handleChange}
         />
         <span className={styles.label}>°C</span>
@@ -41,7 +41,7 @@ export function UnitsSwitcher({ unit, onChange }: UnitsSwitcherProps) {
           name="units"
           value="imperial"
           aria-label="Fahrenheit"
-          checked={unit === 'imperial'}
+          checked={units === 'imperial'}
           onChange={handleChange}
         />
         <span className={styles.label}>°F</span>

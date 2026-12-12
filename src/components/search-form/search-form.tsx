@@ -12,16 +12,18 @@ interface SearchFormProps {
 
 export function SearchForm({ onSubmit }: SearchFormProps) {
   const [city, setCity] = useState('');
-  const [unit, setUnit] = useState<Units>('metric');
+  const [units, setUnits] = useState<Units>('metric');
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (city.trim().length === 0) return;
+    const trimmedCity = city.trim();
+
+    if (!trimmedCity) return;
 
     onSubmit({
-      city: city.trim(),
-      unit,
+      city: trimmedCity,
+      units,
     });
   }
 
@@ -44,7 +46,7 @@ export function SearchForm({ onSubmit }: SearchFormProps) {
         required
       />
 
-      <UnitsSwitcher unit={unit} onChange={setUnit} />
+      <UnitsSwitcher units={units} onChange={setUnits} />
 
       <Button variant="primary" type="submit" className={styles.searchButton}>
         Search

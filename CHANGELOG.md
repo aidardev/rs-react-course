@@ -31,3 +31,15 @@
 - **Decision & justification:** The student kept the draft input in the form and sends the submitted values to the parent so the parent can own the search logic.
 - **Concepts explained:** Controlled text and radio inputs, native submission through the submit button or Enter, and narrowing a DOM string to `Units` before calling a typed callback.
 - **TODO:** Connect the search request in `App` and replace the temporary console log.
+
+## 2026-12-11 — Fetch current weather from Open-Meteo
+
+- **Did:** The student implemented the Open-Meteo requests and connected the search form to `CurrentWeather`. Successful results show the city, country when available, and temperature. The hook tracks `idle`, `loading`, `success`, and `error`.
+- **Options considered:** Keep request logic in `App` or extract a hook. Cancel superseded searches or ignore their responses. Keep related result fields separate or store them together. Reuse API response shapes or map them to application types where needed.
+- **Decision & justification:**
+  - Split geocoding from weather lookup so `fetchWeather` can be reused for saved locations that already have coordinates. Share HTTP status handling and JSON parsing in `fetchJson` to avoid duplication. Return `null` when no city matches because that is an expected search outcome.
+  - Map the weather response to the application's `Weather` type and reuse the location shape because the API fields already meet the application's needs. Request temperature and wind speed in the selected units.
+  - Put search logic in `useCurrentWeather` so `App` can focus on coordinating components. Store location, weather, and units together so they stay in sync. Clear the previous result and error when a new search starts.
+  - Use `AbortController` with one signal for both requests and abort in effect cleanup to cancel superseded searches.
+- **Concepts explained:** Sharing an abort signal across sequential requests and keeping the selected units with the result they apply to.
+- **TODO:** Align saved-location demo data with the expanded weather type. Show loading and errors in the UI and replace the remaining weather placeholders with API data. Saved-list state management, per-item refresh cleanup, persistence, Error Boundary design, and testing strategy remain open and were outside this step. Future UX improvement: show at most five debounced city suggestions with city, region, and country, cancel stale suggestion requests, and let the user choose a match. The current search takes the first geocoding result, which can select a different city when names overlap.

@@ -1,16 +1,26 @@
+import type { CurrentWeatherData } from '../../types/weather';
 import { Button } from '../button/button';
 import { WeatherFacts } from '../weather-facts/weather-facts';
 
 import styles from './current-weather.module.css';
 
-export function CurrentWeather() {
+interface CurrentWeatherProps {
+  data: CurrentWeatherData;
+}
+
+export function CurrentWeather({ data }: CurrentWeatherProps) {
+  const { location, units, weather } = data;
+
+  const unitSymbol = units === 'metric' ? '°C' : '°F';
+
   return (
     <section className={styles.weather} aria-labelledby="weather-place">
       <h2 className={styles.place} id="weather-place">
-        Lisbon <span className={styles.country}>Portugal</span>
+        {location.name} <span className={styles.country}>{location.country}</span>
       </h2>
       <p className={styles.temp}>
-        18<span className={styles.unit}>°C</span>
+        {Math.round(weather.temp)}
+        <span className={styles.unit}>{unitSymbol}</span>
       </p>
       <p className={styles.condition}>Partly cloudy</p>
 
