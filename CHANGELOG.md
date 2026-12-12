@@ -68,3 +68,11 @@
 - **Decision & justification:** The student passed `weather` and `units` to `WeatherFacts`. The facts view formats its own values using the units stored with that result, so editing the form does not change the labels on an existing result.
 - **Concepts explained:** Open-Meteo returns temperature and wind speed in the requested units. The view rounds the values and adds labels.
 - **TODO:** Display the weather condition from its code and format the update time.
+
+## 2026-12-12 — Show the weather condition and update time
+
+- **Did:** Replaced the fixed condition and update time in `WeatherSuccess` with data from the weather result.
+- **Options considered:** Keep display formatting in the card or move it into utilities.
+- **Decision & justification:** The student used the documented Open-Meteo WMO descriptions and provided a fallback for unknown codes. They put timestamp formatting in `utils/date.ts` and used `Intl.DateTimeFormat` to display a 24-hour time.
+- **Concepts explained:** The visible time uses the browser's time zone, while the `<time>` element keeps an ISO timestamp in `dateTime`.
+- **TODO:** Apply the same description and time formatting to saved locations when they use live data.

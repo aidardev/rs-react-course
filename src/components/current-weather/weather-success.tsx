@@ -1,5 +1,7 @@
 import type { CurrentWeatherData } from '../../types/weather';
+import { formatTime } from '../../utils/date';
 import { getTemperatureSymbol } from '../../utils/units';
+import { getWeatherDescription } from '../../utils/weather';
 import { Button } from '../button/button';
 import { WeatherFacts } from '../weather-facts/weather-facts';
 
@@ -22,14 +24,17 @@ export function WeatherSuccess({ data, titleId }: WeatherSuccessProps) {
         {Math.round(weather.temp)}
         <span className={styles.unit}>{getTemperatureSymbol(units)}</span>
       </p>
-      <p className={styles.condition}>Partly cloudy</p>
+      <p className={styles.condition}>{getWeatherDescription(weather.code)}</p>
 
       <WeatherFacts weather={weather} units={units} />
 
       <div className={styles.footer}>
         <Button variant="outline">Save location</Button>
         <p className={styles.updated}>
-          Updated at <time dateTime="2026-12-09T14:20">14:20</time>
+          Updated at{' '}
+          <time dateTime={new Date(weather.fetchedAt).toISOString()}>
+            {formatTime(weather.fetchedAt)}
+          </time>
         </p>
       </div>
     </>
