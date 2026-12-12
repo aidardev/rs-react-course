@@ -10,13 +10,10 @@ import styles from './current-weather.module.css';
 
 interface CurrentWeatherProps {
   state: CurrentWeatherState;
+  onRetry: () => void;
 }
 
-function retry() {
-  console.log('retry');
-}
-
-export function CurrentWeather({ state }: CurrentWeatherProps) {
+export function CurrentWeather({ state, onRetry }: CurrentWeatherProps) {
   const titleId = useId();
 
   return (
@@ -25,7 +22,7 @@ export function CurrentWeather({ state }: CurrentWeatherProps) {
       {state.status === 'success' && <WeatherSuccess data={state.data} titleId={titleId} />}
       {state.status === 'loading' && <WeatherLoading city={state.city} titleId={titleId} />}
       {state.status === 'error' && (
-        <WeatherError message={state.error} onRetry={retry} titleId={titleId} />
+        <WeatherError message={state.error} onRetry={onRetry} titleId={titleId} />
       )}
     </section>
   );

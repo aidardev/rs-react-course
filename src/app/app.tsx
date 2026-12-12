@@ -27,13 +27,19 @@ export function App() {
     setSearchParams(params);
   }
 
+  function handleRetry() {
+    if (!searchParams) return;
+
+    setSearchParams({ ...searchParams });
+  }
+
   return (
     <>
       <Header />
       <main className={styles.layout} id="main" tabIndex={-1}>
         <div className={styles.layoutMain}>
           <SearchForm onSubmit={handleSearchSubmit} />
-          <CurrentWeather state={state} />
+          <CurrentWeather state={state} onRetry={handleRetry} />
         </div>
         <SavedLocations />
       </main>

@@ -52,3 +52,11 @@
 - **Concepts explained:** The status in a discriminated union determines which fields the view can read. A shared heading ID labels the section as its content changes.
 - **Skills used:** /review
 - **TODO:** Align saved-location demo data with `Weather`, review the skip link removal, and finish retry and user-facing error messages. Connect the real weather facts, condition description, and update time.
+
+## 2026-12-12 — Retry the last weather search
+
+- **Did:** Connected `Try again` to `App` and removed the temporary console log. The handler checks that a search has been submitted before resubmitting its parameters.
+- **Options considered:** Resubmit the last parameters from `App` or return a retry function from `useCurrentWeather` that increments an attempt counter. Compared where retry should live and how each option would trigger the existing effect.
+- **Decision & justification:** The student chose to resubmit a copy of the last search parameters from `App`. This repeats the same city and units through the existing effect and its cleanup.
+- **Concepts explained:** A new object triggers the effect even when its fields match the previous search. A null check narrows `SearchParams | null` before copying it.
+- **TODO:** Improve network error messages and connect the real weather facts, condition description, and update time.
