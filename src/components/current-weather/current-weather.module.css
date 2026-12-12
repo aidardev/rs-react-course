@@ -52,6 +52,127 @@
   font-size: 0.875rem;
 }
 
+.state {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.stateTitle {
+  font-size: clamp(1.875rem, 6cqi, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.stateDescription {
+  max-inline-size: 34ch;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.stateError {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.loadingDot {
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-start: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  vertical-align: middle;
+  animation: loadingPulse 1s ease-in-out infinite alternate;
+}
+
+.skeleton {
+  margin-block-start: 1.5rem;
+}
+
+.skeletonBlock {
+  display: block;
+  max-inline-size: 100%;
+  border-radius: 0.25rem;
+  background: var(--color-line);
+}
+
+.skeletonTemp {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.08em;
+  margin-inline-start: 0;
+}
+
+.skeletonTemp > :first-child {
+  inline-size: 0.95em;
+  block-size: 0.72em;
+}
+
+.skeletonTemp > :last-child {
+  inline-size: 0.33em;
+  block-size: 0.23em;
+  margin-block-start: 0.04em;
+}
+
+.skeletonCondition {
+  inline-size: 7em;
+  block-size: 0.75em;
+}
+
+.skeletonValue {
+  inline-size: 3.5rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.5rem;
+}
+
+.skeletonFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  gap: 1rem 0.75rem;
+  margin-block-start: 2.75rem;
+  padding-block-start: 1.5rem;
+  border-block-start: var(--line-thin) solid var(--color-line);
+}
+
+.skeletonFact {
+  min-inline-size: 0;
+}
+
+.skeletonFactLabel {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+@keyframes loadingPulse {
+  from {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingDot {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .skeletonBlock {
+    border: 1px solid GrayText;
+  }
+
+  .loadingDot {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
 @media (max-width: 53.75rem) {
   .weather {
     padding-block-start: 3rem;
@@ -65,5 +186,10 @@
 
   .footer {
     margin-block-start: 1.5rem;
+  }
+
+  .skeletonFacts {
+    margin-block-start: 2rem;
+    padding-block-start: 1.25rem;
   }
 }

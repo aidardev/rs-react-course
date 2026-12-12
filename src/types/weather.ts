@@ -40,3 +40,9 @@ export interface SearchParams {
   city: string;
   units: Units;
 }
+
+export type CurrentWeatherState =
+  | { status: 'idle' }
+  | { status: 'loading'; city: string }
+  | { status: 'success'; data: CurrentWeatherData }
+  | { status: 'error'; error: string };

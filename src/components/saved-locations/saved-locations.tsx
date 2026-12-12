@@ -1,3 +1,4 @@
+import type { SavedLocation } from '../../types/weather';
 import { LocationItem } from '../location-item/location-item';
 
 import styles from './saved-locations.module.css';
@@ -10,7 +11,14 @@ const demoLocations = [
     longitude: -21.94,
     units: 'metric',
     status: 'success',
-    weather: { temp: 2, code: 71, fetchedAt: Date.parse('2026-12-09T14:02:00Z') },
+    weather: {
+      temp: 2,
+      feelsLike: -3,
+      windSpeed: 21,
+      humidity: 82,
+      code: 71,
+      fetchedAt: Date.parse('2026-12-09T14:02:00Z'),
+    },
   },
   {
     id: 'tokyo',
@@ -19,7 +27,14 @@ const demoLocations = [
     longitude: 139.69,
     units: 'imperial',
     status: 'success',
-    weather: { temp: 64, code: 0, fetchedAt: Date.parse('2026-12-09T13:58:00Z') },
+    weather: {
+      temp: 64,
+      feelsLike: 62,
+      windSpeed: 8,
+      humidity: 48,
+      code: 0,
+      fetchedAt: Date.parse('2026-12-09T13:58:00Z'),
+    },
   },
   {
     id: 'nairobi',
@@ -28,7 +43,14 @@ const demoLocations = [
     longitude: 36.82,
     units: 'metric',
     status: 'loading',
-    weather: { temp: 24, code: 2, fetchedAt: Date.parse('2026-12-09T11:40:00Z') },
+    weather: {
+      temp: 24,
+      feelsLike: 25,
+      windSpeed: 12,
+      humidity: 65,
+      code: 2,
+      fetchedAt: Date.parse('2026-12-09T11:40:00Z'),
+    },
   },
   {
     id: 'montreal',
@@ -47,7 +69,7 @@ const demoLocations = [
     units: 'metric',
     status: 'idle',
   },
-] as const;
+] as const satisfies readonly SavedLocation[];
 
 export function SavedLocations() {
   return (

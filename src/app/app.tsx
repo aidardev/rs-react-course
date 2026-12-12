@@ -21,7 +21,7 @@ import styles from './app.module.css';
 export function App() {
   const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
 
-  const { data } = useCurrentWeather(searchParams);
+  const state = useCurrentWeather(searchParams);
 
   function handleSearchSubmit(params: SearchParams) {
     setSearchParams(params);
@@ -33,7 +33,7 @@ export function App() {
       <main className={styles.layout} id="main" tabIndex={-1}>
         <div className={styles.layoutMain}>
           <SearchForm onSubmit={handleSearchSubmit} />
-          {data && <CurrentWeather data={data} />}
+          <CurrentWeather state={state} />
         </div>
         <SavedLocations />
       </main>

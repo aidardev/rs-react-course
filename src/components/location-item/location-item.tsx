@@ -1,14 +1,12 @@
 import clsx from 'clsx';
 
 import type { SavedLocation } from '../../types/weather';
+import { getTemperatureSymbol, getUnitLabel } from '../../utils/units';
 import { Button } from '../button/button';
 
 import styles from './location-item.module.css';
 
 export function LocationItem({ name, units, weather, status, error }: SavedLocation) {
-  const unitSymbol = units === 'metric' ? '°C' : '°F';
-  const unitLabel = units === 'metric' ? 'Metric' : 'Imperial';
-
   const isIdle = status === 'idle';
   const isLoading = status === 'loading';
   const isSuccess = status === 'success';
@@ -19,7 +17,7 @@ export function LocationItem({ name, units, weather, status, error }: SavedLocat
   if (isLoading) {
     temperature = 'Updating';
   } else if (isSuccess && weather) {
-    temperature = `${weather.temp}${unitSymbol}`;
+    temperature = `${weather.temp}${getTemperatureSymbol(units)}`;
   }
 
   return (
@@ -37,7 +35,7 @@ export function LocationItem({ name, units, weather, status, error }: SavedLocat
       </p>
 
       <p className={styles.meta}>
-        Light snow · {unitLabel} · <time dateTime="2026-12-09T14:02">14:02</time>
+        Light snow · {getUnitLabel(units)} · <time dateTime="2026-12-09T14:02">14:02</time>
       </p>
 
       {isError && (

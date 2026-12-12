@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 
 import { fetchLocation } from '../api/geocoding';
 import { fetchWeather } from '../api/weather';
-import type { CurrentWeatherData, SearchParams, Status } from '../types/weather';
+import type { CurrentWeatherState, SearchParams } from '../types/weather';
 
 export function useCurrentWeather(searchParams: SearchParams | null) {
-  const [data, setData] = useState<CurrentWeatherData | null>(null);
-  const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState<string | null>(null);
+  const [state, setState] = useState<CurrentWeatherState>({
+    status: 'idle',
+  });
 
   useEffect(() => {
     if (!searchParams) return;
@@ -17,17 +17,17 @@ export function useCurrentWeather(searchParams: SearchParams | null) {
 
     async function loadWeather({ city, units }: SearchParams) {
       try {
-        setStatus('loading');
-        setError(null);
-        setData(null);
+        setState({ status: 'loading', city });
 
         const location = await fetchLocation(city, signal);
 
         if (signal.aborted) return;
 
         if (!location) {
-          setStatus('error');
-          setError('City not found');
+          setState({
+            status: 'error',
+            error: 'City not found',
+          });
           return;
         }
 
@@ -42,18 +42,21 @@ export function useCurrentWeather(searchParams: SearchParams | null) {
 
         if (signal.aborted) return;
 
-        setData({
-          location,
-          weather,
-          units,
+        setState({
+          status: 'success',
+          data: {
+            location,
+            weather,
+            units,
+          },
         });
-
-        setStatus('success');
       } catch (err) {
         if (signal.aborted) return;
 
-        setStatus('error');
-        setError(err instanceof Error ? err.message : 'Failed to load weather');
+        setState({
+          status: 'error',
+          error: err instanceof Error ? err.message : 'Failed to load weather',
+        });
       }
     }
 
@@ -64,5 +67,5 @@ export function useCurrentWeather(searchParams: SearchParams | null) {
     };
   }, [searchParams]);
 
-  return { data, status, error };
+  return state;
 }

@@ -43,3 +43,12 @@
   - Use `AbortController` with one signal for both requests and abort in effect cleanup to cancel superseded searches.
 - **Concepts explained:** Sharing an abort signal across sequential requests and keeping the selected units with the result they apply to.
 - **TODO:** Align saved-location demo data with the expanded weather type. Show loading and errors in the UI and replace the remaining weather placeholders with API data. Saved-list state management, per-item refresh cleanup, persistence, Error Boundary design, and testing strategy remain open and were outside this step. Future UX improvement: show at most five debounced city suggestions with city, region, and country, cancel stale suggestion requests, and let the user choose a match. The current search takes the first geocoding result, which can select a different city when names overlap.
+
+## 2026-12-12 — Display current weather request states
+
+- **Did:** Added `WeatherEmpty`, `WeatherLoading`, `WeatherError`, and `WeatherSuccess`. Added a loading skeleton, shared section styling, and unit display helpers used by the current weather card and saved locations.
+- **Options considered:** Keep state markup together in `CurrentWeather` or split it by status. Keep `data`, `status`, and `error` in separate state variables or represent the request with a discriminated union.
+- **Decision & justification:** The student split the views to keep `CurrentWeather` focused on choosing what to display. They used `CurrentWeatherState` to prevent invalid combinations and avoid extra null checks. They put `city` in the loading state so the view can show the submitted city without receiving `searchParams`. The views share a section and use `useId` to associate it with their headings. Shared unit helpers keep labels consistent across views.
+- **Concepts explained:** The status in a discriminated union determines which fields the view can read. A shared heading ID labels the section as its content changes.
+- **Skills used:** /review
+- **TODO:** Align saved-location demo data with `Weather`, review the skip link removal, and finish retry and user-facing error messages. Connect the real weather facts, condition description, and update time.
