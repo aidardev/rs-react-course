@@ -60,3 +60,11 @@
 - **Decision & justification:** The student chose to resubmit a copy of the last search parameters from `App`. This repeats the same city and units through the existing effect and its cleanup.
 - **Concepts explained:** A new object triggers the effect even when its fields match the previous search. A null check narrows `SearchParams | null` before copying it.
 - **TODO:** Improve network error messages and connect the real weather facts, condition description, and update time.
+
+## 2026-12-12 — Show live weather facts
+
+- **Did:** Replaced the placeholder feels-like temperature, wind speed, and humidity with values from the current weather response. Added a shared wind-speed unit label helper.
+- **Options considered:** Pass numeric data and units to `WeatherFacts` or format the values in `WeatherSuccess` and pass strings.
+- **Decision & justification:** The student passed `weather` and `units` to `WeatherFacts`. The facts view formats its own values using the units stored with that result, so editing the form does not change the labels on an existing result.
+- **Concepts explained:** Open-Meteo returns temperature and wind speed in the requested units. The view rounds the values and adds labels.
+- **TODO:** Display the weather condition from its code and format the update time.

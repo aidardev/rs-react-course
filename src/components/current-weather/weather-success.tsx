@@ -24,7 +24,7 @@ export function WeatherSuccess({ data, titleId }: WeatherSuccessProps) {
       </p>
       <p className={styles.condition}>Partly cloudy</p>
 
-      <WeatherFacts />
+      <WeatherFacts weather={weather} units={units} />
 
       <div className={styles.footer}>
         <Button variant="outline">Save location</Button>

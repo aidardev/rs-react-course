@@ -7,3 +7,7 @@ export function getTemperatureSymbol(units: Units): string {
 export function getUnitLabel(units: Units): string {
   return units === 'metric' ? 'Metric' : 'Imperial';
 }
+
+export function getWindSpeedUnit(units: Units): string {
+  return units === 'metric' ? 'km/h' : 'mph';
+}
