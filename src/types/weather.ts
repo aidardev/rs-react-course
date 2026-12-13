@@ -2,6 +2,8 @@ export type Units = 'metric' | 'imperial';
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
+export type SavedLocationStatus = Exclude<Status, 'idle'>;
+
 export interface Location {
   id: number;
   name: string;
@@ -27,12 +29,13 @@ export interface CurrentWeatherData {
 
 export interface SavedLocation {
   id: string;
+  locationId: number;
   name: string;
   latitude: number;
   longitude: number;
   units: Units;
-  weather?: Weather;
-  status: Status;
+  weather: Weather;
+  status: SavedLocationStatus;
   error?: string;
 }
 

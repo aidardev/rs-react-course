@@ -76,3 +76,30 @@
 - **Decision & justification:** The student used the documented Open-Meteo WMO descriptions and provided a fallback for unknown codes. They put timestamp formatting in `utils/date.ts` and used `Intl.DateTimeFormat` to display a 24-hour time.
 - **Concepts explained:** The visible time uses the browser's time zone, while the `<time>` element keeps an ISO timestamp in `dateTime`.
 - **TODO:** Apply the same description and time formatting to saved locations when they use live data.
+
+## 2026-12-12 — Review the current weather flow
+
+- **Did:** Completed a four-question self-check on timestamp display, retry, request-state types, and request cancellation.
+- **Concepts explained:** Local display time versus the UTC timestamp, React's state comparison and rendering, discriminated unions, and how effect cleanup and a captured abort signal protect the latest search.
+- **Skills used:** /quiz-me
+- **TODO:** Revisit the distinction between aborting a fetch and preventing its result or error from updating React state.
+
+## 2026-12-12 — Choose a reducer for saved locations
+
+- **Did:** Chose how to manage the saved-locations list and its per-item updates.
+- **Options considered:** Use `useState` with functional updates or `useReducer` with dispatched actions. Compared how each approach would express adding, removing, and refreshing locations and allow the update logic to be tested independently.
+- **Decision & justification:** The student chose `useReducer` because it keeps pure update logic in one place and makes changes predictable and easy to read through dispatched actions.
+- **Concepts explained:** A reducer calculates the next list from the previous list and an action. UI events dispatch actions, while requests run outside the reducer.
+- **TODO:** Connect `Save location` to the reducer, then add removal, per-location refresh, and persistence.
+
+## 2026-12-14 — Add and remove saved locations
+
+- **Did:** The student connected `Save location` and `Remove` to a separate, typed reducer and replaced the demo list with real state. Saved rows now show the condition and timestamp from their last successful weather result. `fetchLocation` now copies the fields used by the app from the geocoding response.
+- **Options considered:** Keep collection updates in `useState` or a reducer, build a saved record in the weather card or in `App`, and replace or retain the last successful weather while refreshing.
+- **Decision & justification:**
+  - Use a pure reducer with a discriminated action union so collection changes are centralized and can be tested independently. Keep the conversion from `CurrentWeatherData` to `SavedLocation` in `App` so the weather card stays independent of the saved-record shape.
+  - Give each saved record a UUID for list operations and keep the API's `locationId` for geographical identity. Reject duplicates by `locationId` and `units`, returning the same array. This handles cities with the same name and allows a city to be saved in both unit systems.
+  - Require `weather` and exclude `idle` from saved-location statuses because a location can only be saved after a successful search. Keep that last successful weather visible during loading and after an error. Show refresh progress on the button and report an error alongside the cached weather.
+  - Explicitly map the geocoding response because a TypeScript return annotation does not remove extra properties at runtime.
+- **Concepts explained:** Record identity versus geographical identity, immutable collection updates, and the distinction between request status and the last successful result.
+- **TODO:** Wire `Refresh`, handle per-location request cleanup, and persist the list with `useLocalStorage`.

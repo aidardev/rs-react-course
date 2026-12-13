@@ -10,9 +10,10 @@ import styles from './current-weather.module.css';
 interface WeatherSuccessProps {
   data: CurrentWeatherData;
   titleId: string;
+  onSave: (data: CurrentWeatherData) => void;
 }
 
-export function WeatherSuccess({ data, titleId }: WeatherSuccessProps) {
+export function WeatherSuccess({ data, titleId, onSave }: WeatherSuccessProps) {
   const { location, units, weather } = data;
 
   return (
@@ -29,7 +30,9 @@ export function WeatherSuccess({ data, titleId }: WeatherSuccessProps) {
       <WeatherFacts weather={weather} units={units} />
 
       <div className={styles.footer}>
-        <Button variant="outline">Save location</Button>
+        <Button variant="outline" onClick={() => onSave(data)}>
+          Save location
+        </Button>
         <p className={styles.updated}>
           Updated at{' '}
           <time dateTime={new Date(weather.fetchedAt).toISOString()}>

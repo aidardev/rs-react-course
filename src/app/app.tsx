@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useReducer, useState } from 'react';
 
 import { CurrentWeather } from '../components/current-weather/current-weather';
 import { Header } from '../components/header/header';
 import { SavedLocations } from '../components/saved-locations/saved-locations';
 import { SearchForm } from '../components/search-form/search-form';
 import { useCurrentWeather } from '../hooks/use-current-weather';
-import type { SearchParams } from '../types/weather';
+import { savedLocationsReducer } from '../reducers/saved-locations.reducer';
+import type { CurrentWeatherData, SavedLocation, SearchParams } from '../types/weather';
 
 import styles from './app.module.css';
 
@@ -20,6 +21,7 @@ import styles from './app.module.css';
 
 export function App() {
   const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
+  const [locations, dispatch] = useReducer(savedLocationsReducer, []);
 
   const state = useCurrentWeather(searchParams);
 
@@ -33,15 +35,42 @@ export function App() {
     setSearchParams({ ...searchParams });
   }
 
+  function handleSave(data: CurrentWeatherData) {
+    const { location, weather, units } = data;
+
+    const savedLocation: SavedLocation = {
+      id: crypto.randomUUID(),
+      locationId: location.id,
+      latitude: location.latitude,
+      longitude: location.longitude,
+      name: location.name,
+      status: 'success',
+      units,
+      weather,
+    };
+
+    dispatch({
+      type: 'add',
+      location: savedLocation,
+    });
+  }
+
+  function handleRemove(id: string) {
+    dispatch({
+      type: 'remove',
+      id: id,
+    });
+  }
+
   return (
     <>
       <Header />
       <main className={styles.layout} id="main" tabIndex={-1}>
         <div className={styles.layoutMain}>
           <SearchForm onSubmit={handleSearchSubmit} />
-          <CurrentWeather state={state} onRetry={handleRetry} />
+          <CurrentWeather state={state} onRetry={handleRetry} onSave={handleSave} />
         </div>
-        <SavedLocations />
+        <SavedLocations locations={locations} onRemove={handleRemove} />
       </main>
     </>
   );
