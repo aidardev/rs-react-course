@@ -12,5 +12,14 @@ export async function fetchLocation(city: string, signal?: AbortSignal): Promise
 
   const response = await fetchJson<GeocodingResponse>(`${GEOCODING_URL}?${params}`, { signal });
 
-  return response.results?.[0] ?? null;
+  const rawLocation = response?.results?.[0];
+  if (!rawLocation) return null;
+
+  return {
+    id: rawLocation.id,
+    latitude: rawLocation.latitude,
+    longitude: rawLocation.longitude,
+    name: rawLocation.name,
+    country: rawLocation.country,
+  };
 }
