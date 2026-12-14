@@ -111,3 +111,11 @@
 - **Decision & justification:** The student put the effect in `LocationItem` because each saved record has its own request lifecycle. It reuses `fetchWeather` with the saved coordinates and units, and aborts on cleanup. The student found that changing callback references restarted in-flight requests when several rows were refreshing, then stabilized the success and error handlers with `useCallback`. The callbacks dispatch the result to the reducer in `App`.
 - **Concepts explained:** Effect dependencies and callback identity, cleanup when a keyed row unmounts, and how network failures and HTTP errors reach the async handler. An `instanceof Error` check narrows the caught value before reading its message.
 - **TODO:** Persist the list with `useLocalStorage` and add automated coverage for parallel refreshes and removing a row during a request.
+
+## 2026-12-14 — Persist saved locations across reloads
+
+- **Did:** Added generic `readStorage` and `useLocalStorage`. `App` restores the list in the lazy reducer initializer, and the hook writes changes in an effect. Storage access failures and invalid JSON syntax fall back safely.
+- **Options considered:** A reusable hook for storage reads and writes, with `useReducer` in `App`, or a hook that owns both storage synchronization and the reducer. See the Custom Hooks section in `docs/hooks.md`.
+- **Decision & justification:** The student kept `useReducer` as the single source of truth and kept the storage functions independent of the saved-location model. The initializer resets restored rows to `success` and clears their errors because requests from the previous session are no longer running. It preserves the last successful weather and `fetchedAt`.
+- **Concepts explained:** Valid JSON syntax does not guarantee that the parsed data matches `SavedLocation[]`. The generic type only describes what the caller expects.
+- **TODO:** Validate the restored array and its entries at runtime so incompatible stored data does not prevent the app from opening.

@@ -5,6 +5,7 @@ import { Header } from '../components/header/header';
 import { SavedLocations } from '../components/saved-locations/saved-locations';
 import { SearchForm } from '../components/search-form/search-form';
 import { useCurrentWeather } from '../hooks/use-current-weather';
+import { readStorage, useLocalStorage } from '../hooks/use-local-storage';
 import { savedLocationsReducer } from '../reducers/saved-locations.reducer';
 import type { CurrentWeatherData, SavedLocation, SearchParams, Weather } from '../types/weather';
 
@@ -19,9 +20,21 @@ import styles from './app.module.css';
  * you go, and record each decision in CHANGELOG.md.
  */
 
+const STORAGE_KEY = 'weather-dashboard:saved-locations';
+
 export function App() {
   const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
-  const [locations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [locations, dispatch] = useReducer(savedLocationsReducer, [], () => {
+    const saved = readStorage<SavedLocation[]>(STORAGE_KEY, []);
+
+    return saved.map((location) => ({
+      ...location,
+      status: 'success',
+      error: undefined,
+    }));
+  });
+
+  useLocalStorage(STORAGE_KEY, locations);
 
   const state = useCurrentWeather(searchParams);
 
