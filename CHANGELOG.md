@@ -103,3 +103,11 @@
   - Explicitly map the geocoding response because a TypeScript return annotation does not remove extra properties at runtime.
 - **Concepts explained:** Record identity versus geographical identity, immutable collection updates, and the distinction between request status and the last successful result.
 - **TODO:** Wire `Refresh`, handle per-location request cleanup, and persist the list with `useLocalStorage`.
+
+## 2026-12-14 — Refresh saved weather independently
+
+- **Did:** Connected `Refresh` and `Try again` to `refreshStart`, `refreshSuccess`, and `refreshError`. The reducer updates the saved record by UUID, clears its previous error at the start, and retains its last successful weather during loading or after a failure.
+- **Options considered:** Run one effect per saved row or manage all refresh requests in a shared list hook. Compared how each approach would handle concurrent refreshes and removal of a row during a request.
+- **Decision & justification:** The student put the effect in `LocationItem` because each saved record has its own request lifecycle. It reuses `fetchWeather` with the saved coordinates and units, and aborts on cleanup. The student found that changing callback references restarted in-flight requests when several rows were refreshing, then stabilized the success and error handlers with `useCallback`. The callbacks dispatch the result to the reducer in `App`.
+- **Concepts explained:** Effect dependencies and callback identity, cleanup when a keyed row unmounts, and how network failures and HTTP errors reach the async handler. An `instanceof Error` check narrows the caught value before reading its message.
+- **TODO:** Persist the list with `useLocalStorage` and add automated coverage for parallel refreshes and removing a row during a request.

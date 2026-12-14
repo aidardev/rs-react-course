@@ -1,4 +1,4 @@
-import { useReducer, useState } from 'react';
+import { useCallback, useReducer, useState } from 'react';
 
 import { CurrentWeather } from '../components/current-weather/current-weather';
 import { Header } from '../components/header/header';
@@ -6,7 +6,7 @@ import { SavedLocations } from '../components/saved-locations/saved-locations';
 import { SearchForm } from '../components/search-form/search-form';
 import { useCurrentWeather } from '../hooks/use-current-weather';
 import { savedLocationsReducer } from '../reducers/saved-locations.reducer';
-import type { CurrentWeatherData, SavedLocation, SearchParams } from '../types/weather';
+import type { CurrentWeatherData, SavedLocation, SearchParams, Weather } from '../types/weather';
 
 import styles from './app.module.css';
 
@@ -62,6 +62,29 @@ export function App() {
     });
   }
 
+  function handleRefreshStart(id: string) {
+    dispatch({
+      type: 'refreshStart',
+      id: id,
+    });
+  }
+
+  const handleRefreshSuccess = useCallback((id: string, weather: Weather) => {
+    dispatch({
+      type: 'refreshSuccess',
+      id,
+      weather,
+    });
+  }, []);
+
+  const handleRefreshError = useCallback((id: string, error: string) => {
+    dispatch({
+      type: 'refreshError',
+      id,
+      error,
+    });
+  }, []);
+
   return (
     <>
       <Header />
@@ -70,7 +93,13 @@ export function App() {
           <SearchForm onSubmit={handleSearchSubmit} />
           <CurrentWeather state={state} onRetry={handleRetry} onSave={handleSave} />
         </div>
-        <SavedLocations locations={locations} onRemove={handleRemove} />
+        <SavedLocations
+          locations={locations}
+          onRemove={handleRemove}
+          onRefreshStart={handleRefreshStart}
+          onRefreshSuccess={handleRefreshSuccess}
+          onRefreshError={handleRefreshError}
+        />
       </main>
     </>
   );

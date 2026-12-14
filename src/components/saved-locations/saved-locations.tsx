@@ -1,4 +1,4 @@
-import type { SavedLocation } from '../../types/weather';
+import type { SavedLocation, Weather } from '../../types/weather';
 import { LocationItem } from '../location-item/location-item';
 
 import styles from './saved-locations.module.css';
@@ -6,9 +6,18 @@ import styles from './saved-locations.module.css';
 interface SavedLocationsProps {
   locations: SavedLocation[];
   onRemove: (id: string) => void;
+  onRefreshStart: (id: string) => void;
+  onRefreshSuccess: (id: string, weather: Weather) => void;
+  onRefreshError: (id: string, error: string) => void;
 }
 
-export function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
+export function SavedLocations({
+  locations,
+  onRemove,
+  onRefreshStart,
+  onRefreshSuccess,
+  onRefreshError,
+}: SavedLocationsProps) {
   return (
     <section className={styles.saved} aria-labelledby="saved-title">
       <div className={styles.header}>
@@ -30,7 +39,14 @@ export function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
       ) : (
         <ul>
           {locations.map((item) => (
-            <LocationItem location={item} onRemove={onRemove} key={item.id} />
+            <LocationItem
+              location={item}
+              onRemove={onRemove}
+              onRefreshStart={onRefreshStart}
+              onRefreshSuccess={onRefreshSuccess}
+              onRefreshError={onRefreshError}
+              key={item.id}
+            />
           ))}
         </ul>
       )}
