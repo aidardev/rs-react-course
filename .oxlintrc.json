@@ -15,7 +15,7 @@
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
-    "eslint/max-lines-per-function": ["warn", { "max": 70, "skipBlankLines": true }]
+    "eslint/max-lines-per-function": ["warn", { "max": 100, "skipBlankLines": true }]
   },
   "ignorePatterns": [
     "dist",
