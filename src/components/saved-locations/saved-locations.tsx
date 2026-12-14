@@ -15,14 +15,25 @@ export function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
         <h2 className={styles.title} id="saved-title">
           Saved locations
         </h2>
-        <p className={styles.count}>{locations.length} places</p>
+        <p className={styles.count}>
+          {locations.length} {locations.length === 1 ? 'place' : 'places'}
+        </p>
       </div>
 
-      <ul>
-        {locations.map((item) => (
-          <LocationItem location={item} onRemove={onRemove} key={item.id} />
-        ))}
-      </ul>
+      {locations.length === 0 ? (
+        <div className={styles.empty}>
+          <h3 className={styles.emptyTitle}>No saved locations yet</h3>
+          <p className={styles.emptyDescription}>
+            Search for a city and select Save location to keep its weather here.
+          </p>
+        </div>
+      ) : (
+        <ul>
+          {locations.map((item) => (
+            <LocationItem location={item} onRemove={onRemove} key={item.id} />
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
