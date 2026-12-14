@@ -119,3 +119,11 @@
 - **Decision & justification:** The student kept `useReducer` as the single source of truth and kept the storage functions independent of the saved-location model. The initializer resets restored rows to `success` and clears their errors because requests from the previous session are no longer running. It preserves the last successful weather and `fetchedAt`.
 - **Concepts explained:** Valid JSON syntax does not guarantee that the parsed data matches `SavedLocation[]`. The generic type only describes what the caller expects.
 - **TODO:** Validate the restored array and its entries at runtime so incompatible stored data does not prevent the app from opening.
+
+## 2026-12-14 — Add an application error boundary
+
+- **Did:** Added a class-based `ErrorBoundary` around `App`, a fallback with a reload button, and a `Test error` button in `Header`. Verified that the trigger switches to the fallback and logs the error with its component stack.
+- **Options considered:** Reviewed where a boundary can sit and whether recovery should reload the page or reset only the affected subtree.
+- **Decision & justification:** The student placed the boundary around `App` to cover render errors throughout the application. They chose a page reload for recovery because saved locations can be restored from `localStorage`. The test button changes local state so that the error is raised during render.
+- **Concepts explained:** `getDerivedStateFromError` switches the UI to the fallback, while `componentDidCatch` logs the error. An exception thrown from the click handler itself would bypass the boundary.
+- **TODO:** Add automated fallback coverage. Validate stored location data so the same invalid payload does not trigger the fallback again after reload.

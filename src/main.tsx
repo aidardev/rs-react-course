@@ -19,6 +19,7 @@ import { App } from './app/app';
 
 import './styles/tokens.css';
 import './styles/global.css';
+import { ErrorBoundary } from './components/error-boundary/error-boundary';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -27,6 +28,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

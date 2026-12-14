@@ -1,0 +1,33 @@
+.header {
+  padding-block-end: 1.75rem;
+  border-block-end: var(--line-thick) solid var(--color-ink);
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fallback {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-inline-size: 36rem;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.description {
+  max-inline-size: 42ch;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-block-end: 0.5rem;
+}
