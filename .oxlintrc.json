@@ -17,6 +17,16 @@
     "react/react-in-jsx-scope": "off",
     "eslint/max-lines-per-function": ["warn", { "max": 100, "skipBlankLines": true }]
   },
+  "overrides": [
+    {
+      "files": ["**/*.test.{ts,tsx,js,jsx}"],
+      "plugins": ["vitest"],
+      "rules": {
+        "eslint/max-lines-per-function": "off",
+        "eslint/max-lines": "off"
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist",
     "coverage",

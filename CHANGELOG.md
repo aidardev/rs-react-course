@@ -127,3 +127,12 @@
 - **Decision & justification:** The student placed the boundary around `App` to cover render errors throughout the application. They chose a page reload for recovery because saved locations can be restored from `localStorage`. The test button changes local state so that the error is raised during render.
 - **Concepts explained:** `getDerivedStateFromError` switches the UI to the fallback, while `componentDidCatch` logs the error. An exception thrown from the click handler itself would bypass the boundary.
 - **TODO:** Add automated fallback coverage. Validate stored location data so the same invalid payload does not trigger the fallback again after reload.
+
+## 2026-12-15 — Test the weather dashboard
+
+- **Did:** Added colocated Vitest and React Testing Library tests for the reducer, utilities, API layer, hooks, and components. Updated the accessible names of the saved-location buttons and scoped the Vitest lint configuration to test files.
+- **Options considered:** Reviewed the implemented strategy of exercising user interactions through role-based queries and `userEvent`, with mocked network calls for request success, failure, and cancellation.
+- **Decision & justification:** The student kept tests beside the code they cover and used typed mocks to isolate the network. UI tests exercise what users can see and do through accessible roles and names.
+- **Concepts explained:** A coverage report can omit files that tests never import. Explicitly including the `src` tree also counts untested source files while retaining the configured exclusions.
+- **Verified:** All 129 tests passed. The default report showed 90.32% statements, 95.29% branches, 83.63% functions, and 91.54% lines. The report with an explicit source include also met the configured thresholds at 86.41%, 93.10%, 77.96%, and 87.24%, respectively.
+- **TODO:** Deploy the app and add the live link to the pull request targeting `functional-components`.
