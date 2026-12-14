@@ -66,6 +66,8 @@ export function LocationItem({
     };
   }, [status, units, latitude, longitude, id, onRefreshSuccess, onRefreshError]);
 
+  const refreshLabel = isLoading ? 'Updating...' : isError ? 'Try again' : 'Refresh';
+
   return (
     <li className={styles.location}>
       <h3 className={styles.name}>{name}</h3>
@@ -95,13 +97,13 @@ export function LocationItem({
           className={clsx({ [styles.refreshLoading]: isLoading })}
           disabled={isLoading}
           onClick={() => onRefreshStart(id)}
+          aria-label={`${refreshLabel} ${name}`}
         >
-          {isLoading ? 'Updating...' : isError ? 'Try again' : 'Refresh'}
-          <span className="visually-hidden"> {name}</span>
+          {refreshLabel}
         </Button>
 
-        <Button variant="link" onClick={() => onRemove(id)}>
-          Remove<span className="visually-hidden"> {name}</span>
+        <Button variant="link" onClick={() => onRemove(id)} aria-label={`Remove ${name}`}>
+          Remove
         </Button>
       </div>
     </li>
