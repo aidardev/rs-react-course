@@ -1,1 +1,42 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-16 — Router library
+
+- **Did:** Recorded the choice of React Router for the Character Catalog.
+- **Options considered:** React Router and TanStack Router. Compared nested routes, URL parameters, data loading, learning cost, and compatibility with later state and query choices. Reading: `docs/router.md` and the TanStack Router link in `docs/TASK.md`.
+- **Decision & justification:** The student chose React Router because they already have experience with it.
+- **Concepts explained:** A router connects the URL to the visible UI, including the current list page and selected character.
+- **TODO:** Add a shared layout and the remaining routes.
+
+## 2026-12-16 — React Router mode
+
+- **Did:** The student added `BrowserRouter` at the entry point and an index route that renders `HomePage`.
+- **Options considered:** Declarative, Data, and Framework modes. The student consulted the React Router documentation and considered how much routing machinery they wanted and where they might handle fetching.
+- **Decision & justification:** The student chose Declarative Mode because it feels the clearest to them. They are considering RTK Query for future data fetching because they have some experience with it.
+- **Concepts explained:** Declarative mode lets the app describe the relationship between URL paths and UI using JSX routes.
+- **TODO:** Apply the URL schema recorded below when implementing pagination, search, and character details.
+
+## 2026-12-16 — Character API
+
+- **Did:** Identified the endpoints for a paginated character list, name filtering, and a single character.
+- **Options considered:** The task suggests Rick and Morty API and allows other key-free paginated APIs. Reading: `docs/TASK.md` and the Rick and Morty API documentation.
+- **Decision & justification:** The student chose Rick and Morty API. Their reason has yet to be recorded.
+- **Concepts explained:** The list returns both characters and pagination metadata. The detail endpoint takes a character ID.
+- **TODO:** Record the student's reason and decide how the app URL maps to API requests.
+
+## 2026-12-16 — Catalog URL schema
+
+- **Did:** Recorded the URL format for pagination, search, and character details.
+- **Options considered:** `/character/1?page=2&search=rick` and `/page/2/character/1?search=rick`. Compared what happens to the URL on closing details, changing search, opening a shared link, and using browser history. Reading: URL values and Hooks in `docs/router.md`.
+- **Decision & justification:** The student chose `/character/1?page=2&search=rick`. «ID идентифицирует конкретный ресурс, а поиск и пагинация определяют параметры отображения списка, поэтому логичнее хранить их в query parameters».
+- **Concepts explained:** The URL can restore both the list and the selected character when opened directly.
+- **TODO:** Sketch the parent route that keeps the list visible when the detail route is active.
+
+## 2026-12-16 — Catalog and detail paths
+
+- **Did:** The student added `/` and its child route `character/:id`, plus About and catch-all routes under a shared layout.
+- **Options considered:** A catalog at `/` with a child detail path, or a catalog and details grouped under `/characters`. Compared what appears at `/` and what each URL communicates. Reading: Navigation and Outlet in `docs/router.md`.
+- **Decision & justification:** The student chose to keep the catalog at `/` and details at `/character/:id`. Their reason for choosing the root path has yet to be recorded.
+- **Concepts explained:** A detail route can be nested under the catalog in the route tree while the catalog is at `/`.
+- **TODO:** Update the starter smoke test for router context and the current heading, then wire pagination and search into the URL. Record the student's reasons for choosing `/` and placing the detail outlet in `HomePage`.
+- **Skills used:** /routing-review
