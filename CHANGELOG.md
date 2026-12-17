@@ -47,4 +47,13 @@
 - **Options considered:** Build the static screens first or build features one at a time with their data and navigation logic. Reading: Features 2–7 in `docs/TASK.md`.
 - **Decision & justification:** The student chose to build the static screens and split them into components first because that makes it easier for them to add the logic gradually afterward.
 - **Concepts explained:** Components can render sample data through props and receive API data through the same props later.
-- **TODO:** Sketch the static catalog and detail panel. Then flesh out About and 404 before wiring search, pagination, and API requests.
+- **TODO:** Connect the static screens to URL state and API data after updating the smoke test for the new heading.
+
+## 2026-12-17 — Static catalog and pages
+
+- **Did:** The student added base styles, a shared header, the catalog and character detail panel, and static About and 404 pages. The detail route renders through the `Outlet` in `Catalog`. Type checking, build, lint, and formatting passed.
+- **Options considered:** Keep the grid in the page or move it into a separate component that renders the cards. Reading: list and master-detail requirements in `docs/TASK.md`.
+- **Decision & justification:** The student chose a separate component for the grid to keep the page code easy to read.
+- **Concepts explained:** Vite and TypeScript resolve imports separately. The student added the `@/*` mapping to TypeScript, and type checking passed.
+- **TODO:** Update the smoke test, which still expects the old heading. Then connect the catalog to URL state and API data.
+- **Skills used:** /debug-coach

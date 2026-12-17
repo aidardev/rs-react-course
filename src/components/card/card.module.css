@@ -1,0 +1,135 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    0 0.125rem 0.375rem #1c241602;
+  transition: box-shadow 160ms ease;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--line);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1.23;
+  object-fit: cover;
+  object-position: 50% 40%;
+  transition: transform 220ms ease-out;
+}
+
+.status {
+  position: absolute;
+  top: 0.8125rem;
+  left: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 2rem;
+  background: #fffffff5;
+  color: #1b201b;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.status::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #828581;
+}
+
+.status[data-status='alive']::before {
+  background: #29b95a;
+}
+
+.status[data-status='dead']::before {
+  background: #ee5146;
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 710;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.meta {
+  margin-top: 0.3125rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  letter-spacing: -0.015em;
+}
+
+.arrow {
+  flex: none;
+  width: 1.1875rem;
+}
+
+@media (hover: hover) {
+  .root:hover {
+    box-shadow:
+      0 0 0 var(--hairline) var(--border),
+      0 0.5rem 1.5rem #1b261013;
+  }
+
+  .root:hover .image {
+    transform: scale(1.04);
+  }
+}
+
+.root[aria-current] {
+  box-shadow: 0 0 0 0.1875rem var(--focus);
+}
+
+@media (max-width: 35rem) {
+  .root {
+    --radius: 0.875rem;
+  }
+
+  .image {
+    aspect-ratio: 1;
+  }
+
+  .body {
+    padding: 0.75rem;
+  }
+
+  .name {
+    font-size: 1.0625rem;
+  }
+
+  .meta {
+    font-size: 0.8125rem;
+  }
+
+  .status {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

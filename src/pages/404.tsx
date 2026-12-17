@@ -1,3 +1,11 @@
+import { Info } from '@/components/info/info';
+import { Link } from 'react-router';
+
 export function NotFoundPage() {
-  return <h1>404 not found</h1>;
+  return (
+    <Info title="404">
+      <p>Wrong dimension. This page doesn’t exist.</p>
+      <Link to="/">Back to characters</Link>
+    </Info>
+  );
 }

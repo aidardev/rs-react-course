@@ -1,0 +1,31 @@
+.root {
+  width: min(var(--container), 34rem);
+  margin: clamp(2rem, 7vw, 6rem) auto;
+  font-size: 1.125rem;
+  text-align: center;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.art {
+  width: 24rem;
+  margin: 0 auto 2rem;
+}
+
+.heading {
+  font-size: 3.5rem;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.root p {
+  margin-block: 1rem;
+}
+
+.root a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
