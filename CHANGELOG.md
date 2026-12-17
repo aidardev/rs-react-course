@@ -38,5 +38,13 @@
 - **Options considered:** A catalog at `/` with a child detail path, or a catalog and details grouped under `/characters`. Compared what appears at `/` and what each URL communicates. Reading: Navigation and Outlet in `docs/router.md`.
 - **Decision & justification:** The student chose to keep the catalog at `/` and details at `/character/:id`. Their reason for choosing the root path has yet to be recorded.
 - **Concepts explained:** A detail route can be nested under the catalog in the route tree while the catalog is at `/`.
-- **TODO:** Update the starter smoke test for router context and the current heading, then wire pagination and search into the URL. Record the student's reasons for choosing `/` and placing the detail outlet in `HomePage`.
+- **TODO:** Wire pagination and search into the URL. Record the student's reasons for choosing `/` and placing the detail outlet in `HomePage`.
 - **Skills used:** /routing-review
+
+## 2026-12-16 — Static screens first
+
+- **Did:** The student updated the starter smoke test to use `MemoryRouter` and committed the routing structure (`c6fc1e8`). The smoke test passed.
+- **Options considered:** Build the static screens first or build features one at a time with their data and navigation logic. Reading: Features 2–7 in `docs/TASK.md`.
+- **Decision & justification:** The student chose to build the static screens and split them into components first because that makes it easier for them to add the logic gradually afterward.
+- **Concepts explained:** Components can render sample data through props and receive API data through the same props later.
+- **TODO:** Sketch the static catalog and detail panel. Then flesh out About and 404 before wiring search, pagination, and API requests.
