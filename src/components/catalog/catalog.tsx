@@ -5,10 +5,14 @@ import { Card } from '../card/card';
 import { useCatalog } from '@/hooks/use-catalog';
 
 export function Catalog() {
-  const { characters, info, state, page } = useCatalog();
+  const { state, page } = useCatalog();
 
+  const isSuccess = state.status === 'success';
   const isLoading = state.status === 'loading';
   const isError = state.status === 'error';
+
+  const info = isSuccess ? state.data.info : undefined;
+  const characters = isSuccess ? state.data.results : undefined;
 
   return (
     <section className={styles.root} aria-labelledby="characters">

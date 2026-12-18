@@ -9,11 +9,6 @@ export function useCatalog() {
 
   const state = useCharacters(page);
 
-  const isSuccess = state.status === 'success';
-
-  const info = isSuccess ? state.data.info : undefined;
-  const characters = isSuccess ? state.data.results : undefined;
-
   useEffect(() => {
     if (!searchParams.has('page')) {
       setSearchParams(
@@ -32,7 +27,5 @@ export function useCatalog() {
   return {
     page,
     state,
-    info,
-    characters,
   };
 }
