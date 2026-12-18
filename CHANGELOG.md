@@ -57,3 +57,37 @@
 - **Concepts explained:** Vite and TypeScript resolve imports separately. The student added the `@/*` mapping to TypeScript, and type checking passed.
 - **TODO:** Update the smoke test, which still expects the old heading. Then connect the catalog to URL state and API data.
 - **Skills used:** /debug-coach
+
+## 2026-12-18 — URL defaults and character API
+
+- **Did:** The student added `?page=1` with history replacement when `page` is missing. They added a `fetchJson` wrapper and tests, defined the character and list response types, and made the list request read `page` from the URL.
+- **Options considered:** Replace the current history entry or push another entry when adding the default page. Keep the API base URL in the character service or move it to separate configuration. Reading: pagination and FAQ in `docs/TASK.md` and URL values in `docs/router.md`.
+- **Decision & justification:** The implementation uses `replace` and keeps the base URL next to `fetchCharacters`. The student's reasons for these two choices have yet to be recorded.
+- **Concepts explained:** `StrictMode` can rerun an effect on initial mount in development. Adding a missing query parameter can separately rerun an effect that depends on the URL. `URLSearchParams` can include optional API filters when present.
+- **TODO:** Add pagination controls and URL-driven search and status filters.
+- **Skills used:** /debug-coach
+
+## 2026-12-18 — Catalog data and errors
+
+- **Did:** The student wired API results into cards and the results announcement, added loading and error states, and added request cancellation in effect cleanup. Cards use the character ID in their detail links. Type checking passed. Vitest reported seven passing tests and one failing smoke test because its heading query matches both the catalog title and the loading message.
+- **Options considered:** Separate state fields or a discriminated union. Individual card props or one typed character prop. Show the caught error message, use common display text, or map error kinds to separate messages. Reading: list and master-detail requirements in `docs/TASK.md`.
+- **Decision & justification:** The student used a discriminated union for request state and a single `character` prop typed with `Pick`. For errors, they chose to keep displaying the caught message to keep this step simple.
+- **Concepts explained:** Read successful response data after narrowing the state by status. Keep the search visible while its result count is unavailable. Derive the visible page from the URL and abort obsolete requests.
+- **TODO:** Update the smoke test to target the catalog heading and preserve query parameters in character links.
+
+## 2026-12-18 — Data loading hook and retry
+
+- **Did:** Identified why copying `URLSearchParams` in the Retry handler leaves the effect's dependencies unchanged. The student split URL handling into `useCatalog` and data loading into `useCharacters`. Retry is still in progress.
+- **Options considered:** A loading hook that receives query values or a catalog hook that also reads and updates the URL. For retry, trigger the existing effect through local state or start the request from the button handler. Reading: Hooks in `docs/TASK.md` and `useSearchParams` in `docs/router.md`.
+- **Decision & justification:** The student chose a loading hook that receives `page`, `search`, `status`, and other request parameters so it does not depend on the router. `Catalog` will own URL rules, including preserving the search and resetting to page 1 when status changes. The student can extract those rules into `useCatalog` later if they grow. For retry, the student chose to call the shared loading function directly because the attempt count has no other use.
+- **Concepts explained:** Retry repeats the current request while keeping the URL unchanged. A fresh `URLSearchParams` passed to the setter can serialize to the same query string.
+- **TODO:** Finish wiring retry through the two hooks, resolve the effect dependency warning, and verify the error → retry → success flow.
+- **Skills used:** /hooks-review
+
+## 2026-12-18 — Retry deferred
+
+- **Did:** The student returned to loading characters from a page-dependent effect with request cancellation.
+- **Options considered:** Finish Retry now or return to it after the required features. Reading: list, pagination, and testing requirements in `docs/TASK.md`.
+- **Decision & justification:** Deferred by student — retry is useful but optional in this task. The student chose to finish the required features first and revisit retry at the end.
+- **Concepts explained:** Request cleanup and the Retry button are separate concerns. The effect can cancel outdated requests while the manual retry action is deferred.
+- **TODO:** Hide the inactive Retry button, complete URL-synced pagination, and revisit retry after the required features.

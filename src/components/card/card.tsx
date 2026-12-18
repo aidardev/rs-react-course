@@ -1,25 +1,27 @@
 import { NavLink } from 'react-router';
 import styles from './card.module.css';
+import type { Character } from '@/types/character';
 
-export function Card() {
+type CardProps = {
+  character: Pick<Character, 'id' | 'image' | 'status' | 'name' | 'gender' | 'species'>;
+};
+
+export function Card({ character }: CardProps) {
+  const { id, gender, image, name, species, status } = character;
   return (
-    <NavLink className={styles.root} to="/character/1">
+    <NavLink className={styles.root} to={`/character/${id}`}>
       <div className={styles.media}>
-        <img
-          className={styles.image}
-          src="https://rickandmortyapi.com/api/character/avatar/1.jpeg"
-          alt=""
-          width={300}
-          height={300}
-        />
-        <span className={styles.status} data-status="alive">
-          Alive
+        <img className={styles.image} src={image} alt="" width={300} height={300} />
+        <span className={styles.status} data-status={status.toLowerCase()}>
+          {status}
         </span>
       </div>
       <div className={styles.body}>
         <div>
-          <h2 className={styles.name}>Rick Sanchez</h2>
-          <p className={styles.meta}>Human · Male</p>
+          <h2 className={styles.name}>{name}</h2>
+          <p className={styles.meta}>
+            {species} · {gender}
+          </p>
         </div>
         <svg className={styles.arrow} viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 19 19 5M6 5h13v13" />

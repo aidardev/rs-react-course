@@ -11,6 +11,6 @@ describe('App', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { name: /Characters/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Characters/iu, level: 1 })).toBeInTheDocument();
   });
 });

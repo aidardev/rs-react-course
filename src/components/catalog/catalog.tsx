@@ -2,23 +2,40 @@ import { Outlet } from 'react-router';
 import { Hero } from '../hero/hero';
 import styles from './catalog.module.css';
 import { Card } from '../card/card';
+import { useCatalog } from '@/hooks/use-catalog';
 
 export function Catalog() {
+  const { characters, info, state, page } = useCatalog();
+
+  const isLoading = state.status === 'loading';
+  const isError = state.status === 'error';
+
   return (
     <section className={styles.root} aria-labelledby="characters">
-      <Hero />
-      <output className={styles.announcement}>826 results. Page 1 of 42</output>
+      <Hero count={info?.count} />
+      {info && (
+        <output className={styles.announcement}>
+          {info.count} results. Page {page} of {info.pages}
+        </output>
+      )}
+
       <div className={styles.layout}>
         <div>
-          <ul className={styles.grid} aria-label="Characters" aria-busy="false">
-            <Card />
+          <ul className={styles.grid} aria-label="Characters" aria-busy={isLoading}>
+            {characters &&
+              characters.map((character) => <Card character={character} key={character.id} />)}
           </ul>
-          {/* <div className={styles.notice}>
-            <h2 className={styles.message}>Couldn’t load characters. Check your connection.</h2>
-            <button type="button" className={styles.action}>
-              Try again
-            </button>
-          </div> */}
+
+          {(isLoading || isError) && (
+            <div className={styles.notice}>
+              <h2 className={styles.message}>{isLoading ? 'Loading characters…' : state.error}</h2>
+              {/* {isError && (
+                <button type="button" className={styles.action}>
+                  Try again
+                </button>
+              )} */}
+            </div>
+          )}
         </div>
         <Outlet />
       </div>
