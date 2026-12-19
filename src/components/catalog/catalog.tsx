@@ -1,10 +1,12 @@
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { Hero } from '../hero/hero';
 import styles from './catalog.module.css';
 import { Card } from '../card/card';
 import { useCatalog } from '@/hooks/use-catalog';
 
 export function Catalog() {
+  const { search } = useLocation();
+
   const { state, page } = useCatalog();
 
   const isSuccess = state.status === 'success';
@@ -27,7 +29,13 @@ export function Catalog() {
         <div>
           <ul className={styles.grid} aria-label="Characters" aria-busy={isLoading}>
             {characters &&
-              characters.map((character) => <Card character={character} key={character.id} />)}
+              characters.map((character) => (
+                <Card
+                  character={character}
+                  to={{ pathname: `/character/${character.id}`, search }}
+                  key={character.id}
+                />
+              ))}
           </ul>
 
           {(isLoading || isError) && (

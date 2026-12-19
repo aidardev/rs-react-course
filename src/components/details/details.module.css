@@ -53,6 +53,7 @@
 
 .message {
   padding-right: 4.75rem;
+  display: block;
 }
 
 .name {

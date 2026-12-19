@@ -91,3 +91,29 @@
 - **Decision & justification:** Deferred by student — retry is useful but optional in this task. The student chose to finish the required features first and revisit retry at the end.
 - **Concepts explained:** Request cleanup and the Retry button are separate concerns. The effect can cancel outdated requests while the manual retry action is deferred.
 - **TODO:** Hide the inactive Retry button, complete URL-synced pagination, and revisit retry after the required features.
+
+## 2026-12-18 — Character details route
+
+- **Did:** The student added `DetailsPage` and a single-character API request. The route passes the result into `Details`, and catalog links preserve the current query string. Type checking, lint, formatting, and all eight existing unit tests passed.
+- **Options considered:** Let `Details` read route params and fetch, or put those responsibilities in a route component and pass the character as a prop. Reading: master-detail in `docs/TASK.md` and `useParams` in `docs/router.md`.
+- **Decision & justification:** The student kept `Details` focused on rendering by moving route params and fetching into `DetailsPage`.
+- **Concepts explained:** Aborting fetch rejects its promise. The details route needs to distinguish a canceled request from a load failure and check that the displayed result matches the current ID.
+- **TODO:** Handle rejection and invalid IDs, show errors, wire close navigation that preserves the query string, and finish the mobile panel behavior.
+- **Skills used:** /routing-review, /debug-coach
+
+## 2026-12-19 — Details states and close navigation
+
+- **Did:** Added loading, success, and error states for character details. The service rejects invalid numeric IDs, and canceled requests do not update the panel. Closing details returns to the catalog with its query string preserved. Type checking, build, lint, formatting, and all eight existing unit tests passed.
+- **Options considered:** Push or replace the history entry when closing details. Use a nullable character or separate loading, success, and error states. Reading: master-detail in `docs/TASK.md` and navigation in `docs/router.md`.
+- **Decision & justification:** The student kept the existing push behavior and used a discriminated union for the three display states. Retry is outside this details step.
+- **Concepts explained:** Keep the raw route ID with the completed result or error so the panel can show loading when the address changes. Compare raw IDs to avoid treating a malformed ID as a pending request forever.
+- **TODO:** Add tests for the detail route and revisit the mobile top-layer panel separately.
+
+## 2026-12-19 — Details hooks refactor
+
+- **Did:** The student moved route parameters and close navigation into `useDetails`, and moved fetching, cancellation, and visible request state into `useCharacter`. `DetailsPage` now connects the hook to the panel. Type checking, build, lint, formatting, and all eight existing unit tests passed.
+- **Options considered:** Keep the logic in `DetailsPage` or extract separate routing and loading hooks, as with the catalog. Reading: Hooks in `docs/TASK.md`.
+- **Decision & justification:** The student extracted the two hooks. This follows the earlier decision to keep data loading independent of the router.
+- **Concepts explained:** Compare the current ID with the completed result's ID before showing it, and cancel the previous request when the ID changes.
+- **TODO:** Add coverage for the detail route, then implement the mobile top-layer panel separately.
+- **Skills used:** /hooks-review

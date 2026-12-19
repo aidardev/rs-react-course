@@ -1,15 +1,17 @@
-import { NavLink } from 'react-router';
+import { NavLink, type To } from 'react-router';
 import styles from './card.module.css';
 import type { Character } from '@/types/character';
 
 type CardProps = {
   character: Pick<Character, 'id' | 'image' | 'status' | 'name' | 'gender' | 'species'>;
+  to: To;
 };
 
-export function Card({ character }: CardProps) {
-  const { id, gender, image, name, species, status } = character;
+export function Card({ character, to }: CardProps) {
+  const { gender, image, name, species, status } = character;
+
   return (
-    <NavLink className={styles.root} to={`/character/${id}`}>
+    <NavLink className={styles.root} to={to}>
       <div className={styles.media}>
         <img className={styles.image} src={image} alt="" width={300} height={300} />
         <span className={styles.status} data-status={status.toLowerCase()}>
