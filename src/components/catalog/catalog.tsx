@@ -7,7 +7,7 @@ import { useCatalog } from '@/hooks/use-catalog';
 export function Catalog() {
   const { search } = useLocation();
 
-  const { state, page } = useCatalog();
+  const { state, page, urlSearchQuery, searchQuery, setSearchQuery } = useCatalog();
 
   const isSuccess = state.status === 'success';
   const isLoading = state.status === 'loading';
@@ -16,9 +16,17 @@ export function Catalog() {
   const info = isSuccess ? state.data.info : undefined;
   const characters = isSuccess ? state.data.results : undefined;
 
+  function handleSearch(value: string) {
+    setSearchQuery(value);
+  }
+
   return (
     <section className={styles.root} aria-labelledby="characters">
-      <Hero count={info?.count} />
+      <Hero
+        count={info?.count}
+        onChange={handleSearch}
+        urlSearchQuery={searchQuery ?? urlSearchQuery}
+      />
       {info && (
         <output className={styles.announcement}>
           {info.count} results. Page {page} of {info.pages}

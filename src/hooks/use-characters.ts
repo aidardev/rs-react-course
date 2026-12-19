@@ -2,7 +2,7 @@ import { fetchCharacters } from '@/services/characters';
 import type { CatalogState } from '@/types/catalog';
 import { useEffect, useState } from 'react';
 
-export function useCharacters(page: string) {
+export function useCharacters(page: string, search: string) {
   const [state, setState] = useState<CatalogState>({
     status: 'loading',
   });
@@ -18,6 +18,7 @@ export function useCharacters(page: string) {
         const response = await fetchCharacters(
           {
             page,
+            search,
           },
           signal,
         );
@@ -43,7 +44,7 @@ export function useCharacters(page: string) {
     return () => {
       controller.abort();
     };
-  }, [page]);
+  }, [page, search]);
 
   return state;
 }

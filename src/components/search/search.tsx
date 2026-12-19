@@ -1,16 +1,21 @@
 import styles from './search.module.css';
 
-export function Search() {
+interface SearchProps {
+  onChange: (value: string) => void;
+  urlSearchQuery: string;
+}
+
+export function Search({ onChange, urlSearchQuery }: SearchProps) {
   return (
     <search className={styles.root}>
-      <form className={styles.form}>
+      <div className={styles.form}>
         <div className={styles.field}>
-          <button className={styles.submit} type="submit" aria-label="Search">
+          <div className={styles.submit}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="10.7" cy="10.7" r="7.5" />
               <path d="m16.2 16.2 5 5" />
             </svg>
-          </button>
+          </div>
           <input
             className={styles.input}
             type="search"
@@ -19,6 +24,8 @@ export function Search() {
             placeholder="Search by name"
             autoComplete="off"
             maxLength={100}
+            onChange={(e) => onChange(e.currentTarget.value)}
+            value={urlSearchQuery}
           />
         </div>
         <div className={styles.filter}>
@@ -32,7 +39,7 @@ export function Search() {
             <path d="m6 9 6 6 6-6" />
           </svg>
         </div>
-      </form>
+      </div>
     </search>
   );
 }
