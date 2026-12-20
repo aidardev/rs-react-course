@@ -3,6 +3,7 @@ import { Hero } from '../hero/hero';
 import styles from './catalog.module.css';
 import { Card } from '../card/card';
 import { useCatalog } from '@/hooks/use-catalog';
+import { Pagination } from '../pagination/pagination';
 
 export function Catalog() {
   const { search } = useLocation();
@@ -55,6 +56,10 @@ export function Catalog() {
                 </button>
               )} */}
             </div>
+          )}
+
+          {state.status === 'success' && (
+            <Pagination currentPage={Number(page)} totalPages={state.data.info.pages} />
           )}
         </div>
         <Outlet />

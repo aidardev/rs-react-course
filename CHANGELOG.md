@@ -124,4 +124,21 @@
 - **Options considered:** Apply search after a pause alone or also submit immediately through Enter and a button. Use a standalone debounce utility or place the delay in the effect that updates the URL. Reading: search and pagination in `docs/TASK.md` and `useSearchParams` in `docs/router.md`.
 - **Decision & justification:** The student chose live search without form submission because the debounced update already applies the search. The delay is implemented in the URL update effect with cleanup.
 - **Concepts explained:** The input shows the draft immediately. The URL holds the applied query and drives the API request. Canceling a pending update prevents it from applying an intermediate value.
-- **TODO:** Resolve the lint error in the unused debounce draft, verify search with browser history, and cover search in the planned tests. Status filtering and pagination controls are pending.
+- **TODO:** Verify search with browser history and cover it in the planned tests. Pagination controls are pending.
+
+## 2026-12-20 — Status filter deferred
+
+- **Did:** Reviewed the remaining task requirements after committing search by name.
+- **Options considered:** Add the status filter now or prioritize the required pagination, tests, and deployment. Reading: Features 3, 5, 8, and 9 in `docs/TASK.md`.
+- **Decision & justification:** Deferred by student — status filtering is optional. The student chose to finish the task requirements first and revisit the filter afterward.
+- **Concepts explained:** The required search is reflected in the URL and filters the list. The status dropdown is an optional extension.
+- **TODO:** Revisit the status filter after the required features. The inactive dropdown is hidden.
+
+## 2026-12-20 — URL-synced pagination
+
+- **Did:** The student added Previous and Next links and numbered links with ellipses. The controls appear after a successful list request and keep the current query parameters while changing `page`. Type checking, build, lint, formatting, and all eight existing unit tests passed. A local check of the pagination helper covered 5,050 valid page and total combinations.
+- **Options considered:** Previous and Next only or add page numbers for direct navigation. Reading: Feature 3 in `docs/TASK.md` and URL values in `docs/router.md`.
+- **Decision & justification:** The student implemented numbered links alongside Previous and Next. The implementation lets users jump directly to displayed pages.
+- **Concepts explained:** Page links change the URL, which drives the list request. A stale input draft can overwrite a query restored by browser history.
+- **TODO:** Verify browser history with search and pagination, handle malformed page values, and add the required pagination tests.
+- **Skills used:** /routing-review

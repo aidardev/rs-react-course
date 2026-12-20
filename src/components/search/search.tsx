@@ -28,7 +28,7 @@ export function Search({ onChange, urlSearchQuery }: SearchProps) {
             value={urlSearchQuery}
           />
         </div>
-        <div className={styles.filter}>
+        {/* <div className={styles.filter}>
           <select className={styles.select} name="status" aria-label="Filter by status">
             <option value="">All statuses</option>
             <option value="alive">Alive</option>
@@ -38,7 +38,7 @@ export function Search({ onChange, urlSearchQuery }: SearchProps) {
           <svg className={styles.chevron} viewBox="0 0 24 24" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />
           </svg>
-        </div>
+        </div> */}
       </div>
     </search>
   );
