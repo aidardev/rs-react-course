@@ -140,5 +140,22 @@
 - **Options considered:** Previous and Next only or add page numbers for direct navigation. Reading: Feature 3 in `docs/TASK.md` and URL values in `docs/router.md`.
 - **Decision & justification:** The student implemented numbered links alongside Previous and Next. The implementation lets users jump directly to displayed pages.
 - **Concepts explained:** Page links change the URL, which drives the list request. A stale input draft can overwrite a query restored by browser history.
-- **TODO:** Verify browser history with search and pagination, handle malformed page values, and add the required pagination tests.
+- **TODO:** Verify browser history with search and pagination, and handle malformed page values. Pagination tests were added on December 21.
 - **Skills used:** /routing-review
+
+## 2026-12-21 — Vitest and RTL coverage
+
+- **Did:** The student added tests for pagination logic and links, catalog loading and filtering, detail states, and route behavior, then mocked the character service in the original app smoke test. Vitest still passed all 32 tests and reported 83.68% statements, 76.47% branches, 92.85% functions, and 87.02% lines, above all configured thresholds.
+- **Options considered:** Mock `fetch` to exercise request construction, or mock the service functions to focus on routing and UI. Reading: Vitest and React Testing Library in `docs/README.md`.
+- **Decision & justification:** The student used service mocks for the catalog and routing integration tests. The existing API client tests mock `fetch`.
+- **Concepts explained:** User-visible assertions verify that navigation changes the rendered results. Service mocks keep integration tests independent of the live API.
+- **TODO:** Continue with Playwright scenarios. The app smoke test now waits for the mocked character, and Vitest no longer reports the `act(...)` warning.
+- **Skills used:** /review
+
+## 2026-12-21 — Playwright structure
+
+- **Did:** The student updated the starter spec to look for the current catalog heading. The Chromium smoke test passed against the built app served by Vite preview.
+- **Options considered:** Put locators and actions inline in each spec or share them through page objects. Reading: the Playwright guide in `docs/README.md` and Feature 9 in `docs/TASK.md`.
+- **Decision & justification:** The student chose Page Object Model to centralize locators and reuse actions between tests.
+- **Concepts explained:** Page objects can share interactions while specs assert the user-visible results of each journey.
+- **TODO:** Decide how E2E gets its test data and cover pagination, opening and closing details, search, and the 404 route.
