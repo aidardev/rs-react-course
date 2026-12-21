@@ -13,6 +13,7 @@ export function Catalog() {
   const isSuccess = state.status === 'success';
   const isLoading = state.status === 'loading';
   const isError = state.status === 'error';
+  const isEmpty = isSuccess && state.data.results.length === 0;
 
   const info = isSuccess ? state.data.info : undefined;
   const characters = isSuccess ? state.data.results : undefined;
@@ -40,10 +41,10 @@ export function Catalog() {
             {characters &&
               characters.map((character) => (
                 <li key={character.id}>
-                <Card
-                  character={character}
-                  to={{ pathname: `/character/${character.id}`, search }}
-                />
+                  <Card
+                    character={character}
+                    to={{ pathname: `/character/${character.id}`, search }}
+                  />
                 </li>
               ))}
           </ul>
@@ -56,6 +57,12 @@ export function Catalog() {
                   Try again
                 </button>
               )} */}
+            </div>
+          )}
+
+          {isEmpty && (
+            <div className={styles.notice}>
+              <h2 className={styles.message}>No characters found.</h2>
             </div>
           )}
 

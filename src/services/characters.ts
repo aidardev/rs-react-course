@@ -1,4 +1,5 @@
 import { fetchJson } from './api-client';
+import { HttpError } from './http-error';
 import type { CharactersResponse } from './types';
 
 export const API_URL = 'https://rickandmortyapi.com/api';
@@ -17,9 +18,23 @@ export async function fetchCharacters({ page, search }: Params, signal?: AbortSi
     params.set('name', search);
   }
 
-  const response = await fetchJson<CharactersResponse>(`${API_URL}/character?${params}`, {
-    signal,
-  });
+  try {
+    return await fetchJson<CharactersResponse>(`${API_URL}/character?${params}`, {
+      signal,
+    });
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 404 && search.length > 0 && page === '1') {
+      return {
+        info: {
+          count: 0,
+          pages: 0,
+          next: null,
+          prev: null,
+        },
+        results: [],
+      };
+    }
 
-  return response;
+    throw error;
+  }
 }

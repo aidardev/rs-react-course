@@ -136,4 +136,28 @@ describe('Catalog', () => {
     expect(mortyRendered).toBeInTheDocument();
     expect(rickRendered).not.toBeInTheDocument();
   });
+
+  it('displays an empty state when no characters are found', async () => {
+    mockFetchCharacters.mockResolvedValue({
+      info: {
+        count: 0,
+        pages: 0,
+        next: null,
+        prev: null,
+      },
+      results: [],
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/?page=1&search=unknown']}>
+        <Catalog />
+      </MemoryRouter>,
+    );
+
+    expect(
+      await screen.findByRole('heading', { name: /no characters found/iu }),
+    ).toBeInTheDocument();
+
+    expect(screen.queryByRole('navigation', { name: 'Results pages' })).not.toBeInTheDocument();
+  });
 });
