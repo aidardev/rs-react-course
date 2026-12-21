@@ -28,6 +28,12 @@ export const morty: Character = {
   name: 'Morty Smith',
 };
 
+export const summer: Character = {
+  ...rick,
+  id: 3,
+  name: 'Summer Smith',
+};
+
 export const rickCharactersResponse: CharactersResponse = {
   info: {
     count: 826,
@@ -41,4 +47,9 @@ export const rickCharactersResponse: CharactersResponse = {
 export const mortyCharactersResponse: CharactersResponse = {
   ...rickCharactersResponse,
   results: [morty],
+};
+
+export const firstPageCharactersResponse: CharactersResponse = {
+  ...rickCharactersResponse,
+  results: [rick, summer],
 };

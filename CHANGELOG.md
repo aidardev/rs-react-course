@@ -158,4 +158,21 @@
 - **Options considered:** Put locators and actions inline in each spec or share them through page objects. Reading: the Playwright guide in `docs/README.md` and Feature 9 in `docs/TASK.md`.
 - **Decision & justification:** The student chose Page Object Model to centralize locators and reuse actions between tests.
 - **Concepts explained:** Page objects can share interactions while specs assert the user-visible results of each journey.
-- **TODO:** Decide how E2E gets its test data and cover pagination, opening and closing details, search, and the 404 route.
+- **TODO:** See the December 22 entry for the completed scenarios and remaining search assertion.
+
+## 2026-12-22 — Playwright catalog and routing scenarios
+
+- **Did:** The student replaced the starter smoke spec with four scenarios covering pagination, search with a reset to page 1, opening and closing character details, and returning from the 404 page. The search mock now returns different characters for filtered and unfiltered page 1 requests. All four scenarios passed in headless Chromium against the Vite production build. All 32 Vitest tests passed, with 83.91% statement coverage. Build, lint, and formatting passed.
+- **Options considered:** Use the live API or intercept API requests in Playwright. Reading: Feature 9 in `docs/TASK.md` and the Playwright guide in `docs/README.md`.
+- **Decision & justification:** The student used Playwright network mocks and reused the existing character fixtures so each scenario has controlled test data. The specs use the previously chosen Page Object Model for the catalog.
+- **Concepts explained:** If filtered and unfiltered API requests produce identical fixtures, the search scenario can pass even when the request omits the search term.
+- **TODO:** Deploy and verify the public app as described below.
+- **Skills used:** /e2e-review
+
+## 2026-12-22 — Vercel deployment configuration
+
+- **Did:** The student added `vercel.json` with an SPA rewrite to `/index.html`.
+- **Options considered:** The deployment section in `docs/TASK.md` lists Vercel, Netlify, and GitHub Pages as examples. The chosen rewrite was checked against the Vercel guide for Vite SPAs.
+- **Decision & justification:** The student chose Vercel because they already know it and can configure the SPA fallback for `BrowserRouter` there.
+- **Concepts explained:** The host serves the SPA entry point on a direct visit or refresh so the client router can resolve the nested route.
+- **TODO:** Deploy the working branch, verify direct links and reloads on the deployed app, and add the live URL to the PR into `routing`.
