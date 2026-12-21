@@ -58,9 +58,7 @@ export function Catalog() {
             </div>
           )}
 
-          {state.status === 'success' && (
-            <Pagination currentPage={Number(page)} totalPages={state.data.info.pages} />
-          )}
+          {info && <Pagination currentPage={Number(page)} totalPages={info.pages} />}
         </div>
         <Outlet />
       </div>
