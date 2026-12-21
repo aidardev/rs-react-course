@@ -1,8 +1,13 @@
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useMatch } from 'react-router';
 import styles from './header.module.css';
 import wordmark from '@/assets/wordmark.svg';
 
 export function Header() {
+  const catalogMatch = useMatch('/');
+  const detailsMatch = useMatch('/character/:id');
+
+  const isCatalogActive = Boolean(catalogMatch || detailsMatch);
+
   return (
     <header className={styles.root}>
       <div className={styles.inner}>
@@ -16,9 +21,9 @@ export function Header() {
           />
         </Link>
         <nav className={styles.nav} aria-label="Main">
-          <NavLink className={styles.link} to="/">
+          <Link className={styles.link} to="/" aria-current={isCatalogActive ? 'page' : undefined}>
             Characters
-          </NavLink>
+          </Link>
           <NavLink className={styles.link} to="/about">
             About
           </NavLink>
