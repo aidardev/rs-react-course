@@ -39,11 +39,12 @@ export function Catalog() {
           <ul className={styles.grid} aria-label="Characters" aria-busy={isLoading}>
             {characters &&
               characters.map((character) => (
+                <li key={character.id}>
                 <Card
                   character={character}
                   to={{ pathname: `/character/${character.id}`, search }}
-                  key={character.id}
                 />
+                </li>
               ))}
           </ul>
 
