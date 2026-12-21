@@ -1,8 +1,11 @@
-import { useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import { useCharacters } from './use-characters';
 import { useEffect, useState } from 'react';
 
 export function useCatalog() {
+  const { key: locationKey } = useLocation();
+
+  const [previousLocationKey, setPreviousLocationKey] = useState(locationKey);
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -11,6 +14,11 @@ export function useCatalog() {
   const urlSearchQuery = searchParams.get('search') ?? '';
 
   const state = useCharacters(page, urlSearchQuery);
+
+  if (previousLocationKey !== locationKey) {
+    setPreviousLocationKey(locationKey);
+    setSearchQuery(null);
+  }
 
   useEffect(() => {
     if (!searchParams.has('page')) {

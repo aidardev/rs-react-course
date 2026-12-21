@@ -166,13 +166,29 @@
 - **Options considered:** Use the live API or intercept API requests in Playwright. Reading: Feature 9 in `docs/TASK.md` and the Playwright guide in `docs/README.md`.
 - **Decision & justification:** The student used Playwright network mocks and reused the existing character fixtures so each scenario has controlled test data. The specs use the previously chosen Page Object Model for the catalog.
 - **Concepts explained:** If filtered and unfiltered API requests produce identical fixtures, the search scenario can pass even when the request omits the search term.
-- **TODO:** Deploy and verify the public app as described below.
+- **TODO:** Re-run the suite after catalog changes.
 - **Skills used:** /e2e-review
 
 ## 2026-12-22 — Vercel deployment configuration
 
-- **Did:** The student added `vercel.json` with an SPA rewrite to `/index.html`.
+- **Did:** The student deployed the app to Vercel with an SPA rewrite to `/index.html` and linked the deployment in PR #2. Direct requests to the catalog, a detail route, About, and an unknown route returned the SPA entry point. The deployed JavaScript and CSS matched the local build.
 - **Options considered:** The deployment section in `docs/TASK.md` lists Vercel, Netlify, and GitHub Pages as examples. The chosen rewrite was checked against the Vercel guide for Vite SPAs.
 - **Decision & justification:** The student chose Vercel because they already know it and can configure the SPA fallback for `BrowserRouter` there.
 - **Concepts explained:** The host serves the SPA entry point on a direct visit or refresh so the client router can resolve the nested route.
-- **TODO:** Deploy the working branch, verify direct links and reloads on the deployed app, and add the live URL to the PR into `routing`.
+- **TODO:** Verify the deployment again after the catalog fixes are pushed.
+
+## 2026-12-22 — Empty character search results
+
+- **Did:** The student introduced `HttpError` with a status property. The list service converts a 404 on the first page of a filtered search into an empty result. The catalog displays `No characters found.` and hides pagination. The student added service and component tests for this case.
+- **Options considered:** Keep `HttpError` in the API client or export it from a separate service module. Handle HTTP status in the service or expose it to the UI. Reading: search and test requirements in `docs/TASK.md`.
+- **Decision & justification:** The student placed `HttpError` in `src/services/http-error.ts` and limited the empty-result conversion to searched page 1. Other errors still propagate through the normal error path.
+- **Concepts explained:** The API client reports the HTTP status. The list endpoint interprets that status in the context of a character search.
+- **TODO:** Malformed page values remain a separate routing issue.
+
+## 2026-12-22 — Search navigation and catalog markup
+
+- **Did:** The student made the search input fall back to the URL when navigation changes the React Router location key. Character cards are now rendered as list items. Build, lint, formatting, and all 34 Vitest tests passed, with 87.74% statement coverage.
+- **Options considered:** Keep the input draft across navigation or clear it to show the query restored from the URL. Reading: URL values and `useSearchParams` in `docs/router.md`.
+- **Decision & justification:** The student clears the draft when the location changes so committed searches stay tied to the address. Cards use `<li>` wrappers for the catalog's `<ul>`.
+- **Concepts explained:** The draft is for text still being entered. After navigation the URL provides the applied search value.
+- **TODO:** Verify the combined pagination, search, and browser Back scenario separately.
