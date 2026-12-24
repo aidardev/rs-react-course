@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="lit" width="100%" height="100%">
+  <style>
+    .wire { stroke: #78827b }
+    .socket { fill: #475b50 }
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #747e78 }
+      .socket { fill: #8e9791 }
+    }
+
+    .yellow { color: #F2B544; --glow: url(#gold-halo) }
+    .red { color: #D9605A; --glow: url(#red-halo) }
+    .phase-1 { --delay: 0s }
+    .phase-2 { --delay: 1s }
+    .phase-3 { --delay: 2s }
+
+    /* The page selects #lit only when motion is enabled. */
+    :target { --pulse: dim }
+    .bulb, .halo {
+      animation: var(--pulse, none) 3s ease-in-out var(--delay, 0s) infinite;
+    }
+    .bulb { fill: currentColor; --minimum: .3 }
+    .halo { fill: var(--glow); --minimum: 0 }
+    stop { stop-color: currentColor }
+    @keyframes dim {
+      0%, 66.667%, 100% { opacity: 1 }
+      33.333% { opacity: var(--minimum) }
+    }
+  </style>
+  <defs>
+    <radialGradient id="gold-halo" class="yellow">
+      <stop stop-opacity=".55"/>
+      <stop offset=".42" stop-opacity=".23"/>
+      <stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="red-halo" class="red">
+      <stop stop-opacity=".55"/>
+      <stop offset=".42" stop-opacity=".23"/>
+      <stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lamp">
+      <circle class="halo" cy="9" r="12"/>
+      <path class="socket" d="M-1.1 0h2.2v2h.8v3h-3.8V2h.8Z"/>
+      <path class="bulb" d="M-1.8 4.5C-5.3 8-2.7 13 0 13s5.3-5 1.8-8.5Z"/>
+    </g>
+  </defs>
+
+  <svg width="100%" height="100%" viewBox="0 0 360 42" preserveAspectRatio="none">
+    <path class="wire" d="M0 0.5Q180 37.5 360 0.5" vector-effect="non-scaling-stroke" fill="none"/>
+  </svg>
+  <use href="#lamp" x="8.333%" y="14.64%" class="yellow phase-1"/>
+  <use href="#lamp" x="25%" y="34.24%" class="red phase-2"/>
+  <use href="#lamp" x="41.667%" y="44.02%" class="yellow phase-3"/>
+  <use href="#lamp" x="58.333%" y="44.02%" class="red phase-1"/>
+  <use href="#lamp" x="75%" y="34.24%" class="yellow phase-2"/>
+  <use href="#lamp" x="91.667%" y="14.64%" class="red phase-3"/>
+</svg>

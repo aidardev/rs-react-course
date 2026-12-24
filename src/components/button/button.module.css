@@ -1,0 +1,49 @@
+.root[data-variant='icon'] {
+  width: var(--control-size);
+  height: var(--control-size);
+}
+
+.root[data-variant='add'] {
+  min-width: 7.875rem;
+  min-height: 2.5rem;
+  padding: var(--space-8) 0.9375rem;
+  gap: var(--space-6);
+  color: var(--accent-text);
+  border: 0.0625rem solid var(--add-border);
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.015em;
+}
+
+.root[data-variant='add'][data-added='true'] {
+  background: var(--tint);
+  border-color: var(--tint);
+}
+
+.root[data-variant='quantity'] {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
+@media (hover: hover) {
+  .root[data-variant='icon']:hover,
+  .root[data-variant='quantity']:enabled:hover {
+    color: var(--accent-text);
+    background: var(--tint);
+  }
+
+  .root[data-variant='add']:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+@media (max-width: 30rem) {
+  .root[data-variant='add'] {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-size);
+    padding-inline: var(--space-8);
+  }
+}

@@ -1,0 +1,27 @@
+.skipLink:not(:focus) {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.skipLink:focus {
+  position: fixed;
+  z-index: 3;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: var(--space-10) var(--space-16);
+  background: var(--page);
+}
+
+.main {
+  padding-block: clamp(var(--space-20), 2.1vw, 1.875rem) 4.5rem;
+  outline: 0;
+}
+
+@media (max-width: 42rem) {
+  .main {
+    padding-block: var(--space-16) 2.75rem;
+  }
+}
