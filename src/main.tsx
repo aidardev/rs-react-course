@@ -14,11 +14,12 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
 
-import { App } from './App.tsx';
-
 import './styles/base.css';
+import { App } from './App.tsx';
+import { store } from './app/store.ts';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -27,8 +28,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <Provider store={store}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </Provider>
   </StrictMode>,
 );

@@ -3,23 +3,15 @@ import type { ReactNode } from 'react';
 import styles from './catalog.module.css';
 import shared from '@/styles/shared.module.css';
 
-export function RetryButton() {
-  return (
-    <button className={styles.retry} type="button">
-      Try again
-    </button>
-  );
-}
-
 interface CatalogProps {
   children?: ReactNode;
   count?: string;
   busy?: boolean;
   message?: string;
-  retry?: ReactNode;
+  onRetry?: () => void;
 }
 
-export function Catalog({ children, count, busy = false, message, retry }: CatalogProps) {
+export function Catalog({ children, count, busy = false, message, onRetry }: CatalogProps) {
   return (
     <section aria-labelledby="products-heading">
       <h1 className={`${shared.heading} ${styles.heading}`} id="products-heading">
@@ -30,7 +22,11 @@ export function Catalog({ children, count, busy = false, message, retry }: Catal
       </ul>
       <div className={styles.status}>
         <output className={styles.message}>{message}</output>
-        {retry}
+        {onRetry && (
+          <button className={styles.retry} type="button" onClick={onRetry}>
+            Try again
+          </button>
+        )}
       </div>
     </section>
   );
