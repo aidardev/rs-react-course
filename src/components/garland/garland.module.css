@@ -1,0 +1,11 @@
+.root {
+  height: 2.625rem;
+  background: url('@/assets/lights.svg') left top / 23rem 100% round no-repeat;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root {
+    background-image: url('@/assets/lights.svg#lit');
+  }
+}
