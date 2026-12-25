@@ -12,6 +12,7 @@
 
 html {
   scroll-padding-top: calc(var(--header-height) + 1rem);
+  scrollbar-gutter: stable;
 }
 
 html:has(dialog[open]) {

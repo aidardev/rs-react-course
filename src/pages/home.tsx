@@ -2,10 +2,11 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Catalog } from '@/components/catalog/catalog';
 import { ProductCard } from '@/components/product-card/product-card';
 import { addItem } from '@/features/cart/cart-slice';
+import { selectProducts } from '@/features/products/products-selectors';
 import type { ProductId } from '@/types/product';
 
 export function HomePage() {
-  const products = useAppSelector((state) => state.products.items);
+  const products = useAppSelector(selectProducts);
   const dispatch = useAppDispatch();
 
   function handleAddToCart(id: ProductId) {

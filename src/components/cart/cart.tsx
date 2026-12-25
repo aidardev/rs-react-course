@@ -10,17 +10,12 @@ interface CartProps {
   ref: Ref<HTMLDialogElement>;
   children: ReactNode;
   count?: number;
-  quantityLabel?: string;
   total?: string;
 }
 
-export function Cart({
-  ref,
-  children,
-  count = 0,
-  quantityLabel = '0 items',
-  total = '$0.00',
-}: CartProps) {
+export function Cart({ ref, children, count = 0, total = '$0.00' }: CartProps) {
+  const quantityLabel = count === 1 ? '1 item' : `${count} items`;
+
   return (
     <dialog
       ref={ref}

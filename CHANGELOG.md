@@ -14,7 +14,7 @@
 - **Options considered:** No design alternatives were discussed during this review; the student already had design ideas before implementation.
 - **Decision & justification:** The student chose to implement their existing design ideas first, then add functionality gradually because this approach is easier for them.
 - **Concepts explained:** None yet; review findings are pending discussion.
-- **TODO:** Recheck the build; add application behavior and tests in later steps.
+- **TODO:** Add application behavior and tests in later steps.
 - **Skills used:** /review
 
 ## 2026-12-24 — Native cart dialog
@@ -31,7 +31,7 @@
 - **Options considered:** Store product ID and quantity, or a product copy and quantity; consider where product details come from, synchronization, and persistence. Consider storing or deriving totals. Reading: `docs/state-management.md`, Redux Toolkit section.
 - **Decision & justification:** The student chose to store only product ID and amount in each cart item, keeping products in one place for less desynchronization and cleaner data. Total price should be calculated rather than stored.
 - **Concepts explained:** None yet.
-- **TODO:** Connect cart display and remaining actions; decide on persistence separately and add localStorage support later.
+- **TODO:** Decide on persistence separately and add localStorage support later.
 
 ## 2026-12-24 — Products and cart slices
 
@@ -39,7 +39,7 @@
 - **Options considered:** A cart slice with products outside Redux, or separate product and cart slices; consider product data sources, consumers, updates, and looking up product details by ID. Reading: Feature 3 in `docs/TASK.md` and Redux Toolkit in `docs/state-management.md`.
 - **Decision & justification:** The student chose separate slices because both the catalog and cart need product data while the cart stores only productId and quantity; they also see this as matching Feature 3.
 - **Concepts explained:** None yet.
-- **TODO:** Connect remaining cart behavior and decide persistence in later steps.
+- **TODO:** Decide persistence in a later step.
 
 ## 2026-12-24 — Cart behavior
 
@@ -49,3 +49,12 @@
 - **Concepts explained:** Redux dispatch can be placed in the card or a parent; an optional callback may be absent.
 - **TODO:** Restore the existing App test's Redux provider; connect cart display and remaining actions, add behavior tests, and decide persistence separately.
 - **Skills used:** /review
+
+## 2026-12-25 — Cart interface and derived values
+
+- **Did:** The student connected cart items, quantity buttons, removal, item counts and total price to Redux; added selectors and price formatting. Reviewed the implementation and project checks.
+- **Options considered:** Manual quantity input versus buttons; storing versus deriving totals; passing callbacks versus dispatching inside presentational components. Consider task requirements, reuse and testability.
+- **Decision & justification:** The student dropped manual input because the task does not require it; quantities use plus and minus buttons. They calculate prices in cents, format with Intl.NumberFormat and retain parent-owned Redux interactions with callbacks.
+- **Concepts explained:** Memoized selectors combine product and cart data; the existing test needs access to a Redux Provider.
+- **TODO:** Restore the failing App test, cover cart behavior, resolve handling of missing product IDs, and decide the localStorage persistence approach.
+- **Skills used:** /review, /state-review
