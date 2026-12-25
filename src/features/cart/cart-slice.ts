@@ -3,7 +3,9 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { CartItem } from '@/types/cart';
 import type { ProductId } from '@/types/product';
 
-interface CartState {
+import { isValidQuantity } from './cart-validation';
+
+export interface CartState {
   items: CartItem[];
 }
 
@@ -32,7 +34,7 @@ export const cartSlice = createSlice({
     setQuantity: (state, action: PayloadAction<CartItem>) => {
       const { productId, quantity } = action.payload;
 
-      if (!Number.isSafeInteger(quantity) || quantity < 1) return;
+      if (!isValidQuantity(quantity)) return;
 
       const existingItem = state.items.find((item) => item.productId === productId);
       if (!existingItem) return;

@@ -58,3 +58,11 @@
 - **Concepts explained:** Memoized selectors combine product and cart data; the existing test needs access to a Redux Provider.
 - **TODO:** Restore the failing App test, cover cart behavior, resolve handling of missing product IDs, and decide the localStorage persistence approach.
 - **Skills used:** /review, /state-review
+
+## 2026-12-25 — Cart persistence
+
+- **Did:** The student implemented localStorage loading, validation and saving through a Redux store subscription.
+- **Options considered:** Store subscription, Redux middleware or React hook; consider synchronization, initialization and handling storage errors. Reading: `docs/state-management.md`.
+- **Decision & justification:** The student chose `store.subscribe()` because they consider it a clear and suitable method. Invalid saved cart data falls back to the initial state.
+- **Concepts explained:** A subscription can compare the current and previous cart references; parsing JSON alone does not validate its shape.
+- **TODO:** Consider duplicate or missing product IDs in restored data; cover persistence behavior when tests are addressed.
