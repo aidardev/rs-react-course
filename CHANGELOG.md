@@ -66,3 +66,12 @@
 - **Decision & justification:** The student chose `store.subscribe()` because they consider it a clear and suitable method. Invalid saved cart data falls back to the initial state.
 - **Concepts explained:** A subscription can compare the current and previous cart references; parsing JSON alone does not validate its shape.
 - **TODO:** Consider duplicate or missing product IDs in restored data; cover persistence behavior when tests are addressed.
+
+## 2026-12-25 — Theme context
+
+- **Did:** The student implemented a theme provider, toggle, and localStorage persistence; reviewed the implementation and checks.
+- **Options considered:** Context for theme and Redux store for cart; consider change frequency, consumers, and selective subscriptions. Reading: `docs/context-api.md`.
+- **Decision & justification:** The student chose Context for theme because it is a simple, inexpensive value that changes rarely. Context consumers re-render when the context value changes even if the part they need has not changed; Redux selectors let components subscribe to specific values and re-render when those selected values change, which matters for cart state. The student deferred memoization because ThemeProvider is at the root and has no other frequently changing state; they accepted potential initial theme flicker given the task's DOM restrictions.
+- **Concepts explained:** None yet in this review.
+- **TODO:** None for the Context-versus-store rationale.
+- **Skills used:** /state-review

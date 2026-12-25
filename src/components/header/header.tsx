@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router';
 
 import mark from '@/assets/icons/mark.svg';
+import { useTheme } from '@/context/theme/use-theme';
 
 import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
@@ -11,16 +12,14 @@ import shared from '@/styles/shared.module.css';
 type HeaderProps = {
   count?: number;
   total?: string;
-  themeLabel?: string;
   onOpenCart: () => void;
 };
 
-export function Header({
-  count = 0,
-  total = '$0.00',
-  themeLabel = 'Switch to dark theme',
-  onOpenCart,
-}: HeaderProps) {
+export function Header({ count = 0, total = '$0.00', onOpenCart }: HeaderProps) {
+  const { theme, toggleTheme } = useTheme();
+
+  const themeLabel = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+
   return (
     <header className={styles.root}>
       <div className={`${shared.container} ${styles.inner}`}>
@@ -37,7 +36,7 @@ export function Header({
           </NavLink>
         </nav>
         <div className={styles.actions}>
-          <Button className={styles.theme} aria-label={themeLabel}>
+          <Button className={styles.theme} aria-label={themeLabel} onClick={toggleTheme}>
             <Icon name="moon" />
             <Icon name="sun" />
           </Button>

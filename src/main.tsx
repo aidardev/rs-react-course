@@ -20,6 +20,7 @@ import { BrowserRouter } from 'react-router';
 import './styles/base.css';
 import { App } from './App.tsx';
 import { store } from './app/store.ts';
+import { ThemeProvider } from './context/theme/theme-provider.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -29,9 +30,11 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <Provider store={store}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </ThemeProvider>
     </Provider>
   </StrictMode>,
 );
