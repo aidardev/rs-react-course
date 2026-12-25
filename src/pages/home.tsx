@@ -4,6 +4,7 @@ import { ProductCard } from '@/components/product-card/product-card';
 import { addItem } from '@/features/cart/cart-slice';
 import { selectProducts } from '@/features/products/products-selectors';
 import type { ProductId } from '@/types/product';
+import { formatPrice } from '@/utils/format-price';
 
 export function HomePage() {
   const products = useAppSelector(selectProducts);
@@ -22,7 +23,7 @@ export function HomePage() {
           src={product.image}
           title={product.title}
           category={product.category}
-          price={String(product.price)}
+          price={formatPrice(product.price)}
           size={product.category === 'jewelery' ? 'small' : undefined}
           loading={index < 4 ? 'eager' : 'lazy'}
           alt={product.title}

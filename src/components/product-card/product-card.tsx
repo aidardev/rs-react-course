@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+
 import type { ProductId } from '@/types/product';
 
 import { Button } from '../button/button';
@@ -16,9 +18,6 @@ interface ProductCardProps {
   category: string;
   title: string;
   price: string;
-  added?: boolean;
-  icon?: 'plus' | 'check';
-  label?: string;
   onAddToCart: (id: ProductId) => void;
 }
 
@@ -31,23 +30,45 @@ export function ProductCard({
   category,
   title,
   price,
-  added,
-  icon = 'plus',
-  label = 'Add to cart',
   onAddToCart,
 }: ProductCardProps) {
+  const [added, setAdded] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const icon = added ? 'check' : 'plus';
+  const label = added ? 'Added' : 'Add to cart';
+
+  function handleAddToCart(productId: ProductId) {
+    onAddToCart(productId);
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+    }
+    setAdded(true);
+    timerRef.current = setTimeout(() => {
+      setAdded(false);
+    }, 2000);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
   return (
     <li className={styles.root}>
       <ProductPhoto src={src} alt={alt} size={size} loading={loading} />
       <p className={styles.category}>{category}</p>
       <h2 className={`${shared.productTitle} ${styles.title}`}>{title}</h2>
       <div className={styles.bottom}>
-        <span className={styles.price}>${price}</span>
+        <span className={styles.price}>{price}</span>
         <Button
           variant="add"
           data-added={added}
           aria-label={label + ' — ' + title}
-          onClick={() => onAddToCart(id)}
+          onClick={() => handleAddToCart(id)}
         >
           <Icon name={icon} size="small" />
           <span>{label}</span>
