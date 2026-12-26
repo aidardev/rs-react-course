@@ -10,15 +10,17 @@ import styles from './header.module.css';
 import shared from '@/styles/shared.module.css';
 
 type HeaderProps = {
-  count?: number;
-  total?: string;
+  count: number;
+  total: string | null;
+  loadingTotal: boolean;
   onOpenCart: () => void;
 };
 
-export function Header({ count = 0, total = '$0.00', onOpenCart }: HeaderProps) {
+export function Header({ count = 0, total = '$0.00', loadingTotal, onOpenCart }: HeaderProps) {
   const { theme, toggleTheme } = useTheme();
 
   const themeLabel = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+  const totalLabel = total ?? (loadingTotal ? 'Loading total' : 'Total unavailable');
 
   return (
     <header className={styles.root}>
@@ -43,14 +45,20 @@ export function Header({ count = 0, total = '$0.00', onOpenCart }: HeaderProps) 
           <button
             className={styles.cart}
             type="button"
-            aria-label={'Cart (' + count + '), ' + total}
+            aria-label={`Cart (${count}), ${totalLabel}`}
             aria-haspopup="dialog"
             aria-controls="cart"
             onClick={onOpenCart}
           >
             <Icon name="bag" />
             <span className={styles.count}>{count}</span>
-            <span className={styles.total}>{total}</span>
+            <span className={styles.total}>
+              {loadingTotal ? (
+                <span className={styles.skeleton} aria-hidden="true" />
+              ) : (
+                (total ?? '—')
+              )}
+            </span>{' '}
           </button>
         </div>
       </div>

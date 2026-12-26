@@ -75,3 +75,11 @@
 - **Concepts explained:** None yet in this review.
 - **TODO:** None for the Context-versus-store rationale.
 - **Skills used:** /state-review
+
+## 2026-12-26 — Product API integration
+
+- **Did:** The student replaced mock products with FakeStore API requests, added loading and error states, refresh and retry, and synchronized the cart with successfully loaded products.
+- **Options considered:** Mock versus API products; `createAsyncThunk` versus RTK Query; request state representation and where to initiate loading. These decisions were reported by the student after implementation.
+- **Decision & justification:** The student chose `createAsyncThunk` for this learning stage, separate items and a discriminated request state to retain products during refresh, and loading in RootLayout because product data is needed throughout the application, including when entering on the About page. Cart data remains minimal and derived totals distinguish unknown from zero.
+- **Concepts explained:** The student reports studying thunk lifecycle, error handling, condition, selectors and handling one action in multiple slices.
+- **TODO:** Review the implementation and verify behavior, including API failures and cart restoration.

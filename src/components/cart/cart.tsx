@@ -10,7 +10,7 @@ interface CartProps {
   ref: Ref<HTMLDialogElement>;
   children: ReactNode;
   count?: number;
-  total?: string;
+  total: string | null;
 }
 
 export function Cart({ ref, children, count = 0, total = '$0.00' }: CartProps) {

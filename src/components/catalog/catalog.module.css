@@ -1,5 +1,13 @@
-.heading {
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
   margin-bottom: 1.375rem;
+}
+
+.heading {
   font-size: 1.875rem;
   font-weight: var(--weight-bold);
 }
@@ -10,27 +18,66 @@
   gap: 2.375rem clamp(1.125rem, 1.8vw, 1.625rem);
 }
 
-.status {
-  display: flex;
-  justify-content: center;
+.refresh {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: var(--space-8);
-  color: var(--muted);
-  font-size: var(--text-sm);
-  text-align: center;
-}
-
-.status:has(.message:not(:empty)) {
-  padding-top: var(--space-32);
-}
-
-.retry {
+  margin-inline-start: auto;
   min-height: var(--control-size);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--accent-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.refresh:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.refresh:enabled:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  font-weight: var(--weight-medium);
+}
+
+.refresh:disabled {
+  color: var(--muted);
+  cursor: wait;
+}
+
+.refresh:disabled::before {
+  content: '';
+  width: 1em;
+  height: 1em;
+  border: 2px solid var(--stroke);
+  border-top-color: var(--accent-text);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .refresh:disabled::before {
+    animation: spin 850ms linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.message {
+  margin: 0 0 var(--space-16);
+  padding: var(--space-16);
+  text-align: center;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius-card);
 }
 
 @media (max-width: 67rem) {
@@ -47,8 +94,11 @@
 }
 
 @media (max-width: 42rem) {
-  .heading {
+  .header {
     margin-bottom: var(--space-16);
+  }
+
+  .heading {
     font-size: 1.5rem;
     --heading-gap: 0.5rem;
   }

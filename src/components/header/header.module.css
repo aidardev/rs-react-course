@@ -123,6 +123,26 @@
   font-weight: var(--weight-medium);
 }
 
+.skeleton {
+  display: block;
+  width: 5ch;
+  height: 0.85em;
+  border-radius: 0.25rem;
+  background: var(--stroke);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: pulse 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
 @media (hover: hover) {
   .link:hover,
   .cart:hover {

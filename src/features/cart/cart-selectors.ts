@@ -12,6 +12,21 @@ export const selectCartTotalQuantity = (state: RootState) => {
   }, 0);
 };
 
+export const selectCartTotalPrice = (state: RootState): number | null => {
+  const items = selectCartItemsWithProducts(state);
+
+  if (items.length !== selectCartItems(state).length) {
+    return null;
+  }
+
+  const totalCents = items.reduce(
+    (acc, item) => acc + Math.round(item.product.price * 100) * item.quantity,
+    0,
+  );
+
+  return totalCents / 100;
+};
+
 export const selectCartItemsWithProducts = createSelector(
   [selectCartItems, selectProducts],
   (cartItems, products) => {
@@ -26,12 +41,3 @@ export const selectCartItemsWithProducts = createSelector(
     });
   },
 );
-
-export const selectCartTotalPrice = (state: RootState) => {
-  const totalCents = selectCartItemsWithProducts(state).reduce(
-    (acc, item) => acc + Math.round(item.product.price * 100) * item.quantity,
-    0,
-  );
-
-  return totalCents / 100;
-};

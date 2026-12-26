@@ -3,6 +3,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { CartItem } from '@/types/cart';
 import type { ProductId } from '@/types/product';
 
+import { fetchProducts } from '../products/products-slice';
 import { isValidQuantity } from './cart-validation';
 
 export interface CartState {
@@ -41,6 +42,19 @@ export const cartSlice = createSlice({
 
       existingItem.quantity = quantity;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchProducts.fulfilled, (state, action) => {
+      if (state.items.length === 0) return;
+
+      const productIds = new Set(action.payload.map((product) => product.id));
+
+      const available = state.items.filter((item) => productIds.has(item.productId));
+
+      if (available.length !== state.items.length) {
+        state.items = available;
+      }
+    });
   },
 });
 

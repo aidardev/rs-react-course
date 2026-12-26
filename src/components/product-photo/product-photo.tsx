@@ -1,9 +1,5 @@
 import styles from './product-photo.module.css';
 
-export function ProductSkeleton() {
-  return <li className={styles.skeleton} aria-hidden="true" />;
-}
-
 interface ProductPhotoProps {
   src: string;
   alt?: string;
