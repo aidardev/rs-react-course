@@ -1,13 +1,13 @@
 import { cartSlice, type CartState } from './cart-slice';
 import { hasCartItems } from './cart-validation';
 
-const STORAGE_KEY = 'minishop:cart';
+export const STORAGE_CART_KEY = 'minishop:cart';
 
 export function loadCart(): CartState {
   const fallback = cartSlice.getInitialState();
 
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_CART_KEY);
     if (stored === null) return fallback;
 
     const parsed: unknown = JSON.parse(stored);
@@ -23,7 +23,7 @@ export function loadCart(): CartState {
 
 export function saveCart(cart: CartState) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
   } catch {
     // Keep the app usable if storage is unavailable.
   }

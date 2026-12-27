@@ -1,10 +1,10 @@
 import type { Theme } from '@/types/theme';
 
-const STORAGE_KEY = 'minishop:theme';
+export const STORAGE_THEME_KEY = 'minishop:theme';
 
 export function loadTheme(): Theme {
   try {
-    const theme = localStorage.getItem(STORAGE_KEY);
+    const theme = localStorage.getItem(STORAGE_THEME_KEY);
 
     if (theme === 'light' || theme === 'dark') return theme;
   } catch {
@@ -16,7 +16,7 @@ export function loadTheme(): Theme {
 
 export function saveTheme(theme: Theme) {
   try {
-    localStorage.setItem(STORAGE_KEY, theme);
+    localStorage.setItem(STORAGE_THEME_KEY, theme);
   } catch {
     // Keep the app usable if storage is unavailable.
   }
