@@ -83,3 +83,12 @@
 - **Decision & justification:** The student chose `createAsyncThunk` for this learning stage, separate items and a discriminated request state to retain products during refresh, and loading in RootLayout because product data is needed throughout the application, including when entering on the About page. Cart data remains minimal and derived totals distinguish unknown from zero.
 - **Concepts explained:** The student reports studying thunk lifecycle, error handling, condition, selectors and handling one action in multiple slices.
 - **TODO:** Review the implementation and verify behavior, including API failures and cart restoration.
+
+## 2026-12-27 — Test coverage and review
+
+- **Did:** The student added unit, component, integration, and Playwright tests. Checks passed: 96 unit tests, 18 repeated E2E tests with two workers, and the standard E2E run with six workers (6 tests). Earlier six-worker runs timed out; the cause remains unconfirmed.
+- **Options considered:** E2E page objects or inline selectors, and API stubbing or real requests. Testing reading: `docs/README.md`.
+- **Decision & justification:** The student chose page objects to reuse locators and ease maintenance, and `page.route` to avoid dependence on the external API. They separated cart and theme journeys and used isolated Redux stores for component tests.
+- **Concepts explained:** None during this review.
+- **TODO:** None.
+- **Skills used:** /review
