@@ -1,0 +1,88 @@
+.root {
+  min-width: 0;
+  animation: pulse 1.35s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.58;
+  }
+}
+
+.photo {
+  aspect-ratio: 1.13;
+  margin-bottom: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.category,
+.title,
+.line,
+.price,
+.button {
+  border-radius: var(--radius-pill);
+  background: var(--stroke);
+}
+
+.category {
+  width: 36%;
+  height: 0.625rem;
+  margin-block: var(--space-4) var(--space-12);
+}
+
+.title,
+.line {
+  width: 88%;
+  height: 0.875rem;
+}
+
+.line {
+  margin-top: var(--space-8);
+  width: 58%;
+}
+
+.root:nth-child(even) .line {
+  width: 42%;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+}
+
+.price {
+  width: 3.75rem;
+  height: var(--text-md);
+}
+
+.button {
+  width: 7.875rem;
+  height: 2.5rem;
+  background: var(--tint);
+}
+
+@media (max-width: 42rem) {
+  .photo {
+    aspect-ratio: 1;
+    margin-bottom: var(--space-12);
+    border-radius: 0.8125rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .button {
+    width: 100%;
+    height: var(--control-size);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}

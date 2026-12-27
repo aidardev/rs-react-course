@@ -1,0 +1,43 @@
+.root {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  max-width: 35rem;
+  margin-inline: auto;
+  padding-block: clamp(var(--space-32), 6vw, 6rem);
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(var(--text-md), 2vw, var(--text-lg));
+  line-height: 1.55;
+}
+
+.root::before {
+  content: '';
+  width: clamp(3rem, 6vw, 4rem);
+  aspect-ratio: 1;
+  margin-bottom: var(--space-8);
+  background: var(--accent-text);
+  mask: url('@/assets/icons/mark.svg') center / contain no-repeat;
+}
+
+.title {
+  color: var(--ink);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.root a {
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.root a:hover,
+.root a:focus-visible {
+  color: var(--accent-text);
+  text-decoration-thickness: 0.125rem;
+}

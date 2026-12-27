@@ -1,0 +1,21 @@
+.sprite {
+  display: none;
+}
+
+.root {
+  display: block;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.root[data-size='small'] {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  stroke-width: 2;
+}

@@ -1,0 +1,49 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.category {
+  margin-bottom: var(--space-4);
+  color: var(--muted);
+  font-size: 0.84375rem;
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: auto;
+  padding-top: 0.9375rem;
+}
+
+.price {
+  font-weight: var(--weight-bold);
+  font-size: 1.1875rem;
+  letter-spacing: -0.035em;
+}
+
+@media (max-width: 42rem) {
+  .title {
+    font-size: var(--text-md);
+  }
+
+  .category {
+    font-size: 0.8125rem;
+  }
+
+  .price {
+    font-size: 1.0625rem;
+  }
+
+  .bottom {
+    padding-top: var(--space-10);
+  }
+}

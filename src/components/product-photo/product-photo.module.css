@@ -1,0 +1,53 @@
+.root {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+}
+
+.root[data-layout='card'] {
+  width: 100%;
+  aspect-ratio: 1.13;
+  margin-bottom: var(--space-16);
+}
+
+.root {
+  position: relative;
+}
+
+.image {
+  position: absolute;
+  width: 72%;
+  height: 75%;
+  object-fit: contain;
+  filter: drop-shadow(var(--photo-shadow));
+}
+
+.image[data-size='small'] {
+  width: 61%;
+  height: 58%;
+}
+
+.root[data-layout='card'] .image {
+  transition: transform 0.35s ease;
+}
+
+.root[data-layout='cart'] {
+  height: 7rem;
+  border-radius: 0.75rem;
+}
+
+@media (hover: hover) {
+  li:hover > .root[data-layout='card'] .image {
+    transform: scale(1.045);
+  }
+}
+
+@media (max-width: 42rem) {
+  .root[data-layout='card'] {
+    aspect-ratio: 1;
+    border-radius: 0.8125rem;
+    margin-bottom: var(--space-12);
+  }
+}
