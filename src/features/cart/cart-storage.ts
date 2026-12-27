@@ -1,30 +1,7 @@
-import type { CartItem } from '@/types/cart';
-
 import { cartSlice, type CartState } from './cart-slice';
-import { isValidQuantity } from './cart-validation';
+import { hasCartItems } from './cart-validation';
 
 const STORAGE_KEY = 'minishop:cart';
-
-function isCartItem(item: unknown): item is CartItem {
-  return (
-    typeof item === 'object' &&
-    item !== null &&
-    'productId' in item &&
-    typeof item.productId === 'number' &&
-    'quantity' in item &&
-    isValidQuantity(item.quantity)
-  );
-}
-
-function hasCartItems(data: unknown): data is CartState {
-  return (
-    typeof data === 'object' &&
-    data !== null &&
-    'items' in data &&
-    Array.isArray(data.items) &&
-    data.items.every(isCartItem)
-  );
-}
 
 export function loadCart(): CartState {
   const fallback = cartSlice.getInitialState();
